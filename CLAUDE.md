@@ -4,7 +4,8 @@ Statisk webbplats (GitHub Pages) med serviceschema, årsservice-checklista och s
 
 ## Läge just nu
 
-- `index.html` är startsidan med ett kort per maskin.
+- `index.html` är startsidan med ett kort per maskintyp i utbildningen (13 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Startsidan.
+- Schemana används i Fastighetsskötare KSS (yrkesutbildning med krävande särskilt stöd). Skriv enkelt och tydligt, särskilt på startsidan.
 - `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
 - `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
 - `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
@@ -20,7 +21,7 @@ Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och spri
 3. Kontrollera motortypen (tvåtakt eller fyrtakt) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
 4. Utelämna poster som manualen bara kopplar till andra modeller (AWD, lampor, uppsamlare med mera). Skriv i svaret vad du utelämnade.
 5. Dela upp åtgärderna: det användaren kan göra själv på sida 1, det som manualen hänvisar till återförsäljare eller serviceverkstad i en egen tabell på sida 2.
-6. Kopiera den maskinfil som liknar mest, byt innehåll, lägg till ett kort i `index.html`.
+6. Kopiera den maskinfil som liknar mest och byt innehåll. Byt maskintypens gråtonade kort i `index.html` mot ett länkat kort (eller lägg till ett nytt kort om typen saknas).
 7. Skriv ut alla tre sidorna till PDF och kontrollera att varje sida har sidfot (se `README.md`, Utskriftskontroll). Rendera gärna med Playwright eller Chrome och titta på bilderna.
 8. Sammanfatta för mig: vilka intervall och värden som kom från manualen, vad som utelämnades och eventuella oklara punkter (till exempel motsägelser i manualen).
 

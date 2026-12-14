@@ -125,19 +125,29 @@ Praktisk gräns: runt 15 rader i tabellen på sida 1 tillsammans med ruta för t
 
 ## Startsidan
 
-Varje maskin har ett kort i `index.html`:
+Startsidan visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`13`).
+
+En maskintyp som har schema har ett länkat kort. Rubriken är maskintypen och raden under är modellen:
 
 ```html
 <a class="card" href="tillverkare-modell.html">
-  <span class="k">04</span>
-  <h2>Tillverkare Modell</h2>
-  <p class="s">Maskintyp</p>
-  <p>Kort beskrivning av vad schemat innehåller.</p>
+  <span class="k">05</span>
+  <h3>Minilastare</h3>
+  <p class="s">Tillverkare Modell</p>
+  <p>Kort beskrivning med enkla ord. Korta meningar.</p>
   <span class="go">Öppna schema <i aria-hidden="true">→</i></span>
 </a>
 ```
 
-Lägg kortet sist i `<div class="grid">` och numrera löpande (`01`, `02`, …). Korten ordnar sig själva i kolumner efter skärmbredd.
+En maskintyp som saknar schema har ett gråtonat kort utan länk:
+
+```html
+<div class="card todo"><span class="k">05</span><h3>Minilastare</h3><p class="s">Schema saknas ännu</p><p>Schemat görs när bruksanvisningen finns.</p></div>
+```
+
+När ett schema blir klart byter du ut kortet på samma plats och behåller numret. En ny maskintyp läggs sist i rätt grupp, och numren efter den räknas om. STIHL FS 91 används både som trimmer och röjsåg, så två kort länkar till samma fil.
+
+**Språk på startsidan:** Studerande har stort behov av stöd. Skriv kort och enkelt, en sak per mening. Undvik syftningar som kan missförstås (till exempel "tillverkarens" när flera tillverkare avses).
 
 ## Underhåll av dokumentet
 
