@@ -20,7 +20,7 @@ Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och spri
 
 ## Arbetssätt för ny maskin eller ny manual
 
-1. Be mig lägga bruksanvisningen (PDF) i mappen `manualer/` om den inte redan finns där. Hämta den inte från nätet utan att fråga.
+1. Be mig lägga bruksanvisningen (PDF) i mappen `dokument/` om den inte redan finns där. Hämta den inte från nätet utan att fråga. Fyll i manualens nummer, utgåva och filnamn i tabellen i `dokument/referenser.md`. Mappen `dokument/` är lokal och ignoreras av git, så commit-meddelandet måste ange manualens nummer och utgåva.
 2. Hitta kapitlet för skötsel, underhåll och tekniska data. Rendera serviceschemats sidor som bilder och läs kolumnerna visuellt. Text som dras ur PDF tappar ofta vilken kolumn en markering sitter i.
 3. Kontrollera motortypen (tvåtakt eller fyrtakt) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
 4. Utelämna poster som manualen bara kopplar till andra modeller (AWD, lampor, uppsamlare med mera). Skriv i svaret vad du utelämnade.

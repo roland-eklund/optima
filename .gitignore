@@ -1,5 +1,5 @@
-# Tillverkarnas bruksanvisningar (PDF) är arbetsmaterial och publiceras inte
-manualer/
+# Manualer, bruksanvisningar och referenser är lokalt arbetsmaterial och publiceras inte
+dokument/
 
 # Utskriftskontroller och tillfälliga filer
 *.pdf

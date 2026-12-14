@@ -11,9 +11,10 @@ Serviceschema, årsservice-checklista och servicedagbok per maskin. Sidorna publ
 | `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt) |
 | `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare) |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
-| `.gitignore` | Håller `manualer/` (tillverkarnas PDF:er) och utskrifts-PDF:er utanför repot |
+| `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
+| `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
 
-Alla filer ligger i samma mapp och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länken i `index.html`.
+Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länken i `index.html`.
 
 ## Publicera
 
