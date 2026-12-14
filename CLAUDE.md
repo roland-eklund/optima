@@ -4,7 +4,7 @@ Statisk webbplats (GitHub Pages) med serviceschema, årsservice-checklista och s
 
 ## Läge just nu
 
-- `index.html` är startsidan med ett kort per maskintyp i utbildningen (13 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Startsidan.
+- `index.html` är startsidan med ett kort per maskintyp i utbildningen (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Startsidan.
 - Schemana används i Fastighetsskötare KSS (yrkesutbildning med krävande särskilt stöd). Skriv enkelt och tydligt, särskilt på startsidan.
 - `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
 - `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
@@ -13,6 +13,10 @@ Statisk webbplats (GitHub Pages) med serviceschema, årsservice-checklista och s
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
 
 Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och sprite inbäddade). Det finns ingen byggprocess. Filerna redigeras direkt.
+
+## Väntar på uppgifter
+
+- Gräsklippare Stiga (kort 03): modell och bruksanvisning tas fram senare. Fråga efter modellnamnet innan schemat görs.
 
 ## Arbetssätt för ny maskin eller ny manual
 

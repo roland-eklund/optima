@@ -125,7 +125,7 @@ Praktisk gräns: runt 15 rader i tabellen på sida 1 tillsammans med ruta för t
 
 ## Startsidan
 
-Startsidan visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`13`).
+Startsidan visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`14`).
 
 En maskintyp som har schema har ett länkat kort. Rubriken är maskintypen och raden under är modellen:
 
