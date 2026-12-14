@@ -1,0 +1,37 @@
+# Optima servicescheman
+
+Statisk webbplats (GitHub Pages) med serviceschema, årsservice-checklista och servicedagbok per maskin. Språk: svenska. Se `README.md` för full formatguide, den gäller här också. Läs den först.
+
+## Läge just nu
+
+- `index.html` är startsidan med ett kort per maskin.
+- `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
+- `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
+- `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
+- Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp och siluett ligger som SVG-`<symbol>` inbäddade i varje fil.
+- Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
+
+Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och sprite inbäddade). Det finns ingen byggprocess. Filerna redigeras direkt.
+
+## Arbetssätt för ny maskin eller ny manual
+
+1. Be mig lägga bruksanvisningen (PDF) i mappen `manualer/` om den inte redan finns där. Hämta den inte från nätet utan att fråga.
+2. Hitta kapitlet för skötsel, underhåll och tekniska data. Rendera serviceschemats sidor som bilder och läs kolumnerna visuellt. Text som dras ur PDF tappar ofta vilken kolumn en markering sitter i.
+3. Kontrollera motortypen (tvåtakt eller fyrtakt) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
+4. Utelämna poster som manualen bara kopplar till andra modeller (AWD, lampor, uppsamlare med mera). Skriv i svaret vad du utelämnade.
+5. Dela upp åtgärderna: det användaren kan göra själv på sida 1, det som manualen hänvisar till återförsäljare eller serviceverkstad i en egen tabell på sida 2.
+6. Kopiera den maskinfil som liknar mest, byt innehåll, lägg till ett kort i `index.html`.
+7. Skriv ut alla tre sidorna till PDF och kontrollera att varje sida har sidfot (se `README.md`, Utskriftskontroll). Rendera gärna med Playwright eller Chrome och titta på bilderna.
+8. Sammanfatta för mig: vilka intervall och värden som kom från manualen, vad som utelämnades och eventuella oklara punkter (till exempel motsägelser i manualen).
+
+## Regler
+
+- Hitta inte på intervall eller tekniska värden. Står något inte i manualen, skriv "se bruksanvisningen" eller fråga mig.
+- Ändra inte färger, typsnitt, logotypens form eller sidstrukturen. Allt ska se likadant ut från maskin till maskin.
+- Ändra aldrig bara en fil när något är gemensamt (adress, sidfot, färger). Uppdatera alla maskinfiler och `index.html`.
+- Behåll filnamnen om en befintlig maskin ersätts, så att länkarna fortsätter fungera.
+- Commit-meddelanden ska ange vilken manual och utgåva ändringen bygger på.
+
+## Om något är oklart
+
+Fråga mig hellre än att gissa, särskilt om modellvarianter (flera modeller i samma manual) och om vad som är verkstadsarbete.

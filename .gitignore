@@ -1,0 +1,15 @@
+# Tillverkarnas bruksanvisningar (PDF) är arbetsmaterial och publiceras inte
+manualer/
+
+# Utskriftskontroller och tillfälliga filer
+*.pdf
+*.tmp
+
+# Systemfiler
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Lokala inställningar för Claude Code och editorer
+.claude/settings.local.json
+.vscode/
