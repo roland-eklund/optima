@@ -163,7 +163,7 @@ Nya huvuddelar (till exempel Säkerhet) läggs till som nytt kort på startsidan
 
 ## Examensdelar
 
-`examensdelar.html` har ett kort per examensdel, med samma kortformat som servicescheman. En examensdel utan material får ett gråtonat kort (`card todo`). Examensdelarnas namn och innehåll är ännu inte inlagda. Exempel på hur en examensdel läggs till finns som kommentar i `src/site.toml`.
+`examensdelar.html` har ett kort per examensdel, med samma kortformat som servicescheman. En examensdel utan material får ett gråtonat kort (`card todo`). Sidan visar först en punktlista "Vad gör en fastighetsskötare?" (`[examensdelar.info]` i `src/site.toml`) och sedan korten i två grupper: obligatoriska och valbara examensdelar. Namn och kompetenspoäng kommer från examensgrunden OPH-6473-2025 (ePerusteet). När en examensdel får material: lägg till `fil` och `underrad = "Obligatorisk · 30 kp"` på kortet. Långa ord i rubriker får mjuk avstavning med `&shy;`.
 
 ## Översikten över servicescheman
 

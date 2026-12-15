@@ -32,22 +32,68 @@ title = "Optima – examensdelar"
 ctx = "FASTIGHETSSKÖTARE KSS <b>//</b> EXAMENSDELAR"
 footer = "Fastighetsskötare KSS // Utbildning"
 rubrik = "Examensdelar"
-ingress = "Här finns materialet för varje examensdel. Välj en examensdel."
+ingress = "Utbildningen följer grundexamen inom rengörings- och fastighetsservicebranschen. Du studerar kompetensområdet för fastighetsskötsel. Välj en examensdel."
 todo_underrad = "Material saknas ännu"
 todo_text = "Materialet läggs in senare."
 knapp = "Öppna"
-# Visas när listan nedan är tom:
+notis = "<strong>Källa:</strong> Examensgrunderna för grundexamen inom rengörings- och fastighetsservicebranschen, OPH-6473-2025. Gäller från 1.8.2026. Se <a href=\"https://eperusteet.opintopolku.fi/#/sv/ammatillinen/9723361\">ePerusteet</a>."
+# Visas när listan med grupper saknas:
 tom_rubrik = "Examensdelar"
 tom_text = "Examensdelarna läggs in snart."
 
-# Lägg till en examensdel så här (underrad: "Obligatorisk" eller "Valfri"):
-# [[examensdelar.grupper]]
-# namn = "Obligatoriska examensdelar"
-# [[examensdelar.grupper.kort]]
-# rubrik = "Namn på examensdelen"
-# underrad = "Obligatorisk"
-# text = "En kort mening om innehållet."
-# fil = "examensdel-namn.html"
+# Punkterna bygger på texten om kompetensområdet för fastighetsskötsel i
+# examensgrunden (ePerusteet, tekstikappale 9723355), omskriven på lättläst svenska.
+[examensdelar.info]
+rubrik = "Vad gör en fastighetsskötare?"
+punkter = [
+  "Du sköter fastigheten inne och ute.",
+  "Du kontrollerar att fastigheten fungerar och är säker.",
+  "Du hittar fel i fastighetens tekniska system.",
+  "Du sköter maskiner och utrustning.",
+  "Du sköter ventilationsaggregat.",
+  "Du använder fastighetsautomation.",
+  "Du hjälper kunder.",
+]
+
+# Examensdelarna är de som Optima valt för Fastighetsskötare KSS.
+# Namn, kod och kompetenspoäng (kp) kommer från examensgrunden OPH-6473-2025.
+# När materialet finns: lägg till fil, och sätt underrad = "Obligatorisk · 30 kp".
+
+[[examensdelar.grupper]]
+namn = "Obligatoriska examensdelar"
+
+[[examensdelar.grupper.kort]]
+# Kod 106856, ePerusteet tutkinnonosa 9723300
+rubrik = "Att producera kund&shy;orienterade rengörings- och fastighets&shy;tjänster"
+text = "Obligatorisk. 15 kompetenspoäng."
+
+[[examensdelar.grupper.kort]]
+# Kod 106836, ePerusteet tutkinnonosa 9723301
+rubrik = "Allmänt underhåll och tillsyn av fastigheter"
+text = "Obligatorisk. 30 kompetenspoäng."
+
+[[examensdelar.grupper.kort]]
+# Kod 106837, ePerusteet tutkinnonosa 9723302
+rubrik = "Skötsel av fastighets&shy;tekniska system"
+text = "Obligatorisk. 30 kompetenspoäng."
+
+[[examensdelar.grupper]]
+namn = "Valbara examensdelar"
+
+[[examensdelar.grupper.kort]]
+# Kod 106849, ePerusteet tutkinnonosa 9723315
+rubrik = "Hantering av maskiner inom rengörings- och fastighets&shy;service&shy;branschen"
+text = "Valbar. 20 kompetenspoäng."
+
+[[examensdelar.grupper.kort]]
+# Kod 106852, ePerusteet tutkinnonosa 9723319
+rubrik = "Skötsel av gårdar och utomhusområden"
+text = "Valbar. 20 kompetenspoäng."
+
+[[examensdelar.grupper.kort]]
+# Kod 106860, ePerusteet tutkinnonosa 9723321 (namnet slutar med komma i ePerusteet; kommat är borttaget här)
+rubrik = "Byggnadstekniska reparationsarbeten"
+text = "Valbar. 20 kompetenspoäng."
 
 # ---------------------------------------------------------------- Servicescheman
 [servicescheman]

@@ -6,7 +6,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 
 - Översiktssidorna (`index.html`, `examensdelar.html`, `servicescheman.html`) byggs med `python3 build.py` från `src/site.toml` (korten) och `src/layout.html` (mallen). Redigera aldrig de byggda filerna för hand. Kör `python3 build.py` efter varje ändring i `src/` och committa båda. Se `README.md`, Bygga översiktssidorna.
 - `index.html` är startsidan med två kort: Examensdelar och Servicescheman. Se `README.md`, Sidstruktur för webbplatsen.
-- `examensdelar.html` ska ha ett kort per examensdel. Namnen är inte inlagda än. Fråga efter dem och hitta inte på examensdelar.
+- `examensdelar.html` har sex examensdelar (tre obligatoriska, tre valbara) ur grundexamen inom rengörings- och fastighetsservicebranschen, kompetensområdet för fastighetsskötsel, OPH-6473-2025 (gäller från 1.8.2026). Inget lektionsmaterial finns ännu. Källa, koder och ePerusteet-länkar finns i `dokument/referenser.md`. En lokal kopia av hela examensgrunden (med yrkeskunskapskrav och bedömning per examensdel) ligger i `dokument/` som JSON. Lägg inte till examensdelar som användaren inte valt.
 - `servicescheman.html` har ett kort per maskintyp (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Översikten över servicescheman.
 - Schemana används i Fastighetsskötare KSS (yrkesutbildning med krävande särskilt stöd). Skriv enkelt och tydligt, särskilt på startsidan.
 - `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
@@ -33,6 +33,8 @@ Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och spri
 8. Sammanfatta för mig: vilka intervall och värden som kom från manualen, vad som utelämnades och eventuella oklara punkter (till exempel motsägelser i manualen).
 
 ## Regler
+
+- Lektionsmaterial bygger på examensgrundens yrkeskunskapskrav och bedömning. Ange examensdelens kod och examensgrundens diarienummer i commit-meddelandet.
 
 - Kör `python3 build.py --check` före commit (hooken i `.githooks/` gör det om `git config core.hooksPath .githooks` är satt i klonen).
 

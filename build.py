@@ -48,15 +48,25 @@ def page(layout, adress, p, body, crumb=True):
     return out
 
 
+def sec(nr, namn):
+    return f'<h2 class="sec"><span class="n">{nr:02d}</span>{namn}</h2>'
+
+
 def grouped(p, start=1):
-    """Grupper med rubrik '01 Namn' och kort numrerade löpande över sidan."""
-    parts, nr = [], start
-    for gi, g in enumerate(p.get("grupper", []), 1):
+    """Grupper med rubrik '01 Namn' och kort numrerade löpande över sidan.
+    En valfri [<sida>.info] med rubrik och punkter visas först som en punktlista."""
+    parts, nr, gi0 = [], start, 1
+    if p.get("info"):
+        i = p["info"]
+        punkter = "".join(f"<li>{x}</li>" for x in i["punkter"])
+        parts.append(sec(1, i["rubrik"]) + f'\n<ul class="lista">{punkter}</ul>')
+        gi0 = 2
+    for gi, g in enumerate(p.get("grupper", []), gi0):
         cards = []
         for k in g["kort"]:
             cards.append(card(nr, k, p["knapp"], p["todo_underrad"], p["todo_text"]))
             nr += 1
-        parts.append(f'<h2 class="sec"><span class="n">{gi:02d}</span>{g["namn"]}</h2>\n' + grid(cards))
+        parts.append(sec(gi, g["namn"]) + "\n" + grid(cards))
     return parts
 
 
@@ -73,7 +83,7 @@ def build():
 
     e = site["examensdelar"]
     parts = grouped(e)
-    if not parts:
+    if not e.get("grupper"):
         parts = [grid([card(1, {"rubrik": e["tom_rubrik"], "text": e["tom_text"]},
                             "", e["todo_underrad"], "")])]
     pages[e["fil"]] = page(layout, adress, e, "\n".join(parts))
