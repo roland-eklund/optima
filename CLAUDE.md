@@ -1,9 +1,10 @@
-# Optima servicescheman
+# Optima Fastighetsskötare KSS
 
 Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare KSS: examensdelar samt serviceschema, årsservice-checklista och servicedagbok per maskin. Språk: svenska. Se `README.md` för full formatguide, den gäller här också. Läs den först.
 
 ## Läge just nu
 
+- Översiktssidorna (`index.html`, `examensdelar.html`, `servicescheman.html`) byggs med `python3 build.py` från `src/site.toml` (korten) och `src/layout.html` (mallen). Redigera aldrig de byggda filerna för hand. Kör `python3 build.py` efter varje ändring i `src/` och committa båda. Se `README.md`, Bygga översiktssidorna.
 - `index.html` är startsidan med två kort: Examensdelar och Servicescheman. Se `README.md`, Sidstruktur för webbplatsen.
 - `examensdelar.html` ska ha ett kort per examensdel. Namnen är inte inlagda än. Fråga efter dem och hitta inte på examensdelar.
 - `servicescheman.html` har ett kort per maskintyp (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Översikten över servicescheman.
@@ -27,15 +28,17 @@ Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och spri
 3. Kontrollera motortypen (tvåtakt eller fyrtakt) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
 4. Utelämna poster som manualen bara kopplar till andra modeller (AWD, lampor, uppsamlare med mera). Skriv i svaret vad du utelämnade.
 5. Dela upp åtgärderna: det användaren kan göra själv på sida 1, det som manualen hänvisar till återförsäljare eller serviceverkstad i en egen tabell på sida 2.
-6. Kopiera den maskinfil som liknar mest och byt innehåll. Byt maskintypens gråtonade kort i `servicescheman.html` mot ett länkat kort (eller lägg till ett nytt kort om typen saknas).
+6. Kopiera den maskinfil som liknar mest och byt innehåll. Ge maskintypens kort i `src/site.toml` en `fil`, `underrad` och `text` (eller lägg till ett nytt kort om typen saknas) och kör `python3 build.py`.
 7. Skriv ut alla tre sidorna till PDF och kontrollera att varje sida har sidfot (se `README.md`, Utskriftskontroll). Rendera gärna med Playwright eller Chrome och titta på bilderna.
 8. Sammanfatta för mig: vilka intervall och värden som kom från manualen, vad som utelämnades och eventuella oklara punkter (till exempel motsägelser i manualen).
 
 ## Regler
 
+- Kör `python3 build.py --check` före commit (hooken i `.githooks/` gör det om `git config core.hooksPath .githooks` är satt i klonen).
+
 - Hitta inte på intervall eller tekniska värden. Står något inte i manualen, skriv "se bruksanvisningen" eller fråga mig.
 - Ändra inte färger, typsnitt, logotypens form eller sidstrukturen. Allt ska se likadant ut från maskin till maskin.
-- Ändra aldrig bara en fil när något är gemensamt (adress, sidfot, färger). Uppdatera alla maskinfiler, `index.html`, `examensdelar.html` och `servicescheman.html`.
+- Ändra aldrig bara en fil när något är gemensamt (adress, sidfot, färger). Uppdatera alla maskinfiler och `src/`, kör sedan `python3 build.py`.
 - Behåll filnamnen om en befintlig maskin ersätts, så att länkarna fortsätter fungera.
 - Commit-meddelanden ska ange vilken manual och utgåva ändringen bygger på.
 

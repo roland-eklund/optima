@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stoppar commit om sidorna inte är byggda, en länk är trasig eller adressen skiljer sig.
+exec python3 build.py --check

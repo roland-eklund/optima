@@ -6,9 +6,13 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 
 | Fil | Innehåll |
 |---|---|
-| `index.html` | Startsida med ett kort per huvuddel (Examensdelar, Servicescheman) |
-| `examensdelar.html` | Översikt med ett kort per examensdel |
-| `servicescheman.html` | Översikt med ett kort per maskintyp |
+| `src/site.toml` | Innehållet i alla kort på översiktssidorna (rubriker, texter, länkar, ordning) |
+| `src/layout.html` | Gemensam sidmall för översiktssidorna: CSS, logotyp, sidhuvud, sidfot |
+| `build.py` | Bygger översiktssidorna från `src/`. Se **Bygga översiktssidorna** |
+| `.githooks/pre-commit` | Kör `build.py --check` före varje commit |
+| `index.html` | Startsida med ett kort per huvuddel (Examensdelar, Servicescheman). Byggd |
+| `examensdelar.html` | Översikt med ett kort per examensdel. Byggd |
+| `servicescheman.html` | Översikt med ett kort per maskintyp. Byggd |
 | `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg) |
 | `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt) |
 | `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare) |
@@ -17,6 +21,24 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
 
 Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länkarna. Maskinfilernas länk "Alla scheman" går till `servicescheman.html`.
+
+## Bygga översiktssidorna
+
+`index.html`, `examensdelar.html` och `servicescheman.html` byggs från `src/` och ska aldrig redigeras för hand.
+
+1. Ändra kort i `src/site.toml` eller mallen i `src/layout.html`.
+2. Kör `python3 build.py`. Det behövs bara Python 3.11 eller senare, inga paket.
+3. Committa både `src/` och de byggda filerna. GitHub Pages serverar de byggda filerna som de är.
+
+`python3 build.py --check` skriver ingenting. Det felar om en byggd sida inte stämmer med `src/`, om en intern länk i någon HTML-fil är trasig eller om sidfotens adress (`adress` i `site.toml`) saknas i någon HTML-fil. Kontrollen körs automatiskt före varje commit när hooken är aktiverad:
+
+```
+git config core.hooksPath .githooks
+```
+
+Korten numreras automatiskt i den ordning de står i `site.toml`. Ett kort utan `fil` blir gråtonat (`card todo`).
+
+Maskinfilerna (`motorsag.html` med flera) byggs inte. De är handskrivna och fristående, eftersom de är finjusterade för utskrift.
 
 ## Publicera
 
@@ -29,12 +51,12 @@ Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ä
 1. Kopiera en befintlig maskinfil som utgångspunkt. Välj den som liknar maskinen mest (motor, hjul, trimmer).
 2. Döp filen med små bokstäver och bindestreck: `tillverkare-modell.html`.
 3. Byt ut innehållet enligt **Innehållsregler** nedan.
-4. Lägg till ett kort i `servicescheman.html` (se **Översikten över servicescheman**).
+4. Lägg till eller byt kortet i `src/site.toml` och kör `python3 build.py` (se **Översikten över servicescheman**).
 5. Skriv ut sidorna till PDF och kontrollera **Utskriftskontroll**.
 
 ## Ersätta en maskin eller manual
 
-Skriv över maskinfilen med samma filnamn, så fortsätter länkarna att fungera. Byt namn eller modell i `<title>`, rubriken, sidhuvudet (`.ctx`), fältet "Märke och modell" och kortet i `servicescheman.html`. Ta bort en maskin genom att radera filen och dess kort.
+Skriv över maskinfilen med samma filnamn, så fortsätter länkarna att fungera. Byt namn eller modell i `<title>`, rubriken, sidhuvudet (`.ctx`), fältet "Märke och modell" och kortet i `src/site.toml` (kör sedan `python3 build.py`). Ta bort en maskin genom att radera filen och dess kort.
 
 ## Innehållsregler
 
@@ -99,7 +121,7 @@ Allt ligger inbäddat i varje fil, ingen extern CSS behövs.
 Optima Service & underhåll // Fastighetsskötsel   |  1 / 3  |  Optima Åminnevägen 2A Nykarleby · www.optimaedu.fi
 ```
 
-Byt adress på alla filer samtidigt, annars blir sidfötterna olika.
+Byt adress på alla filer samtidigt: i `src/site.toml` och i varje maskinfil. Kör sedan `python3 build.py`. Kontrollen felar om någon fil har en annan adress.
 
 ## Viktiga klasser
 
@@ -141,31 +163,25 @@ Nya huvuddelar (till exempel Säkerhet) läggs till som nytt kort på startsidan
 
 ## Examensdelar
 
-`examensdelar.html` har ett kort per examensdel, med samma kortformat som servicescheman. En examensdel utan material får ett gråtonat kort (`card todo`). Examensdelarnas namn och innehåll är ännu inte inlagda.
+`examensdelar.html` har ett kort per examensdel, med samma kortformat som servicescheman. En examensdel utan material får ett gråtonat kort (`card todo`). Examensdelarnas namn och innehåll är ännu inte inlagda. Exempel på hur en examensdel läggs till finns som kommentar i `src/site.toml`.
 
 ## Översikten över servicescheman
 
 `servicescheman.html` visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`14`).
 
-En maskintyp som har schema har ett länkat kort. Rubriken är maskintypen och raden under är modellen:
+Korten skrivs i `src/site.toml`, inte i HTML. En maskintyp som har schema har ett länkat kort. Rubriken är maskintypen och raden under är modellen:
 
-```html
-<a class="card" href="tillverkare-modell.html">
-  <span class="k">05</span>
-  <h3>Minilastare</h3>
-  <p class="s">Tillverkare Modell</p>
-  <p>Kort beskrivning med enkla ord. Korta meningar.</p>
-  <span class="go">Öppna schema <i aria-hidden="true">→</i></span>
-</a>
+```toml
+[[servicescheman.grupper.kort]]
+rubrik = "Minilastare"
+underrad = "Tillverkare Modell"
+text = "Kort beskrivning med enkla ord. Korta meningar."
+fil = "tillverkare-modell.html"
 ```
 
-En maskintyp som saknar schema har ett gråtonat kort utan länk:
+En maskintyp som saknar schema har bara `rubrik`. Den blir ett gråtonat kort med texten "Schema saknas ännu". Lägg till `text` om kortet ska ha en annan förklaring.
 
-```html
-<div class="card todo"><span class="k">05</span><h3>Minilastare</h3><p class="s">Schema saknas ännu</p><p>Schemat görs när bruksanvisningen finns.</p></div>
-```
-
-När ett schema blir klart byter du ut kortet på samma plats och behåller numret. En ny maskintyp läggs sist i rätt grupp, och numren efter den räknas om. STIHL FS 91 används både som trimmer och röjsåg, så två kort länkar till samma fil.
+När ett schema blir klart fyller du i kortet på samma plats. En ny maskintyp läggs sist i rätt grupp. Numren räknas om automatiskt när du kör `python3 build.py`. STIHL FS 91 används både som trimmer och röjsåg, så två kort länkar till samma fil.
 
 **Språk på startsidan och översiktssidorna:** Studerande har stort behov av stöd. Skriv kort och enkelt, en sak per mening. Undvik syftningar som kan missförstås (till exempel "tillverkarens" när flera tillverkare avses).
 

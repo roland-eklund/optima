@@ -1,0 +1,127 @@
+# Innehåll för översiktssidorna. Kör `python3 build.py` efter varje ändring.
+# Ett kort utan `fil` blir ett gråtonat kort (card todo).
+# Korten numreras automatiskt i den ordning de står här.
+
+adress = "Åminnevägen 2A Nykarleby · www.optimaedu.fi"
+
+# ---------------------------------------------------------------- Startsidan
+[startsida]
+fil = "index.html"
+title = "Optima – Fastighetsskötare KSS"
+ctx = "FASTIGHETSSKÖTARE KSS <b>//</b> UTBILDNING"
+footer = "Fastighetsskötare KSS // Utbildning"
+rubrik = "Fastighetsskötare KSS"
+ingress = "Här finns materialet för utbildningen. Välj vad du vill öppna."
+
+[[startsida.kort]]
+rubrik = "Examensdelar"
+underrad = "Lektioner och uppgifter"
+text = "Här finns materialet för varje examensdel."
+fil = "examensdelar.html"
+
+[[startsida.kort]]
+rubrik = "Servicescheman"
+underrad = "Maskinunderhåll"
+text = "Här finns scheman för skötsel av maskinerna."
+fil = "servicescheman.html"
+
+# ---------------------------------------------------------------- Examensdelar
+[examensdelar]
+fil = "examensdelar.html"
+title = "Optima – examensdelar"
+ctx = "FASTIGHETSSKÖTARE KSS <b>//</b> EXAMENSDELAR"
+footer = "Fastighetsskötare KSS // Utbildning"
+rubrik = "Examensdelar"
+ingress = "Här finns materialet för varje examensdel. Välj en examensdel."
+todo_underrad = "Material saknas ännu"
+todo_text = "Materialet läggs in senare."
+knapp = "Öppna"
+# Visas när listan nedan är tom:
+tom_rubrik = "Examensdelar"
+tom_text = "Examensdelarna läggs in snart."
+
+# Lägg till en examensdel så här (underrad: "Obligatorisk" eller "Valfri"):
+# [[examensdelar.grupper]]
+# namn = "Obligatoriska examensdelar"
+# [[examensdelar.grupper.kort]]
+# rubrik = "Namn på examensdelen"
+# underrad = "Obligatorisk"
+# text = "En kort mening om innehållet."
+# fil = "examensdel-namn.html"
+
+# ---------------------------------------------------------------- Servicescheman
+[servicescheman]
+fil = "servicescheman.html"
+title = "Optima – servicescheman"
+ctx = "MASKINUNDERHÅLL <b>//</b> SERVICE"
+footer = "Service &amp; underhåll // Fastighetsskötsel"
+rubrik = "Servicescheman"
+ingress = "Här finns scheman för skötsel av maskinerna i utbildningen. Välj en maskin. Skriv ut schemat och använd det när du sköter maskinen."
+todo_underrad = "Schema saknas ännu"
+todo_text = "Schemat görs när bruksanvisningen finns."
+knapp = "Öppna schema"
+notis = "<strong>Observera:</strong> Schemana bygger på maskinernas bruksanvisningar. Motorsågens schema är ett allmänt exempel. Om ett schema inte stämmer med maskinens bruksanvisning, följ bruksanvisningen."
+
+[[servicescheman.grupper]]
+namn = "Grönytor"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Trimmer"
+underrad = "STIHL FS 91"
+text = "Vad du kontrollerar före och efter arbetet. Årsservice och servicedagbok."
+fil = "stihl-fs91.html"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Manuell gräsklippare"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Gräsklippare Stiga"
+text = "Modell och bruksanvisning tas fram senare."
+
+[[servicescheman.grupper.kort]]
+rubrik = "Röjsåg"
+underrad = "STIHL FS 91"
+text = "Samma schema som trimmern. Maskinen används både som trimmer och röjsåg."
+fil = "stihl-fs91.html"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Sittgräsklippare"
+underrad = "Husqvarna R 214TC"
+text = "Vad du kontrollerar före användning. Service efter 50 och 100 timmar."
+fil = "husqvarna-r214tc.html"
+
+[[servicescheman.grupper]]
+namn = "Fastighet och terräng"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Minilastare"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Motorsåg"
+underrad = "Generell tvåtaktsmotorsåg"
+text = "Vad du gör varje dag, varje vecka och varje månad. Årsservice och servicedagbok."
+fil = "motorsag.html"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Högtryckstvätt"
+
+[[servicescheman.grupper]]
+namn = "Verkstad"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Vinkelslip"
+
+[[servicescheman.grupper.kort]]
+rubrik = "MIG-svets"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Kapcirkel"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Cirkelsåg"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Bandsåg"
+
+[[servicescheman.grupper.kort]]
+rubrik = "Dyckertpistol"
