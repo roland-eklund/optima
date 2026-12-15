@@ -1,12 +1,14 @@
-# Optima servicescheman
+# Optima Fastighetsskötare KSS
 
-Serviceschema, årsservice-checklista och servicedagbok per maskin. Sidorna publiceras med GitHub Pages och följer Optimas grafiska manual (2022, uppdaterad maj 2023).
+Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmaterial samt serviceschema, årsservice-checklista och servicedagbok per maskin. Sidorna publiceras med GitHub Pages och följer Optimas grafiska manual (2022, uppdaterad maj 2023).
 
 ## Filer
 
 | Fil | Innehåll |
 |---|---|
-| `index.html` | Startsida med ett kort per maskin |
+| `index.html` | Startsida med ett kort per huvuddel (Examensdelar, Servicescheman) |
+| `examensdelar.html` | Översikt med ett kort per examensdel |
+| `servicescheman.html` | Översikt med ett kort per maskintyp |
 | `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg) |
 | `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt) |
 | `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare) |
@@ -14,7 +16,7 @@ Serviceschema, årsservice-checklista och servicedagbok per maskin. Sidorna publ
 | `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
 
-Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länken i `index.html`.
+Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länkarna. Maskinfilernas länk "Alla scheman" går till `servicescheman.html`.
 
 ## Publicera
 
@@ -27,12 +29,12 @@ Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ä
 1. Kopiera en befintlig maskinfil som utgångspunkt. Välj den som liknar maskinen mest (motor, hjul, trimmer).
 2. Döp filen med små bokstäver och bindestreck: `tillverkare-modell.html`.
 3. Byt ut innehållet enligt **Innehållsregler** nedan.
-4. Lägg till ett kort i `index.html` (se **Startsidan**).
+4. Lägg till ett kort i `servicescheman.html` (se **Översikten över servicescheman**).
 5. Skriv ut sidorna till PDF och kontrollera **Utskriftskontroll**.
 
 ## Ersätta en maskin eller manual
 
-Skriv över maskinfilen med samma filnamn, så fortsätter länkarna att fungera. Byt namn eller modell i `<title>`, rubriken, sidhuvudet (`.ctx`), fältet "Märke och modell" och kortet i `index.html`. Ta bort en maskin genom att radera filen och dess kort.
+Skriv över maskinfilen med samma filnamn, så fortsätter länkarna att fungera. Byt namn eller modell i `<title>`, rubriken, sidhuvudet (`.ctx`), fältet "Märke och modell" och kortet i `servicescheman.html`. Ta bort en maskin genom att radera filen och dess kort.
 
 ## Innehållsregler
 
@@ -124,9 +126,26 @@ Så här kontrollerar du:
 
 Praktisk gräns: runt 15 rader i tabellen på sida 1 tillsammans med ruta för tekniska data och säkerhetsavsnitt, eller runt 18 rader i de två tabellerna på sida 2.
 
-## Startsidan
+## Sidstruktur för webbplatsen
 
-Startsidan visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`14`).
+```
+index.html               Startsida: 01 Examensdelar, 02 Servicescheman
+├── examensdelar.html    Ett kort per examensdel
+└── servicescheman.html  Ett kort per maskintyp
+    └── <maskin>.html    Schema för en maskin (tre A4-sidor)
+```
+
+Översiktssidorna har en länk "← Startsida" (`a.crumb`) överst. Maskinsidorna har länken "← Alla scheman" till `servicescheman.html`. Startsidan och `examensdelar.html` har sidfoten `Optima Fastighetsskötare KSS // Utbildning`. Servicesidorna har `Optima Service & underhåll // Fastighetsskötsel`. Adressen är densamma överallt.
+
+Nya huvuddelar (till exempel Säkerhet) läggs till som nytt kort på startsidan och en egen översiktssida.
+
+## Examensdelar
+
+`examensdelar.html` har ett kort per examensdel, med samma kortformat som servicescheman. En examensdel utan material får ett gråtonat kort (`card todo`). Examensdelarnas namn och innehåll är ännu inte inlagda.
+
+## Översikten över servicescheman
+
+`servicescheman.html` visar alla maskintyper som används i utbildningen (Fastighetsskötare KSS), uppdelade i tre grupper: `01 Grönytor`, `02 Fastighet och terräng` och `03 Verkstad`. Korten är numrerade löpande över hela sidan (`01`–`14`).
 
 En maskintyp som har schema har ett länkat kort. Rubriken är maskintypen och raden under är modellen:
 
@@ -148,7 +167,7 @@ En maskintyp som saknar schema har ett gråtonat kort utan länk:
 
 När ett schema blir klart byter du ut kortet på samma plats och behåller numret. En ny maskintyp läggs sist i rätt grupp, och numren efter den räknas om. STIHL FS 91 används både som trimmer och röjsåg, så två kort länkar till samma fil.
 
-**Språk på startsidan:** Studerande har stort behov av stöd. Skriv kort och enkelt, en sak per mening. Undvik syftningar som kan missförstås (till exempel "tillverkarens" när flera tillverkare avses).
+**Språk på startsidan och översiktssidorna:** Studerande har stort behov av stöd. Skriv kort och enkelt, en sak per mening. Undvik syftningar som kan missförstås (till exempel "tillverkarens" när flera tillverkare avses).
 
 ## Underhåll av dokumentet
 
