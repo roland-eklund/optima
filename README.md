@@ -16,6 +16,7 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg) |
 | `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt) |
 | `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare) |
+| `norcar-a7545.html` | Norcar a7545 (minilastare, diesel) |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
 | `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
@@ -188,4 +189,4 @@ När ett schema blir klart fyller du i kortet på samma plats. En ny maskintyp l
 ## Underhåll av dokumentet
 
 - Skriv "Uppdaterad: <datum>" i commit-meddelandet när ett schema ändras, så syns det vilken manualversion det bygger på.
-- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A.
+- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A. Norcar a7545 bygger på bruksanvisning 800046106/2017 (finska).

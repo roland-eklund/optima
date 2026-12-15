@@ -12,6 +12,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
 - `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
 - `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
+- `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 800046106/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat i PDF:en lästes via markeringarnas koordinater (poppler saknades), inte som bild.
 - Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp och siluett ligger som SVG-`<symbol>` inbäddade i varje fil.
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
 
