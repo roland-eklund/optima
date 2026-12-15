@@ -8,30 +8,33 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 |---|---|
 | `src/site.toml` | Innehållet i alla kort på översiktssidorna (rubriker, texter, länkar, ordning) |
 | `src/layout.html` | Gemensam sidmall för översiktssidorna: CSS, logotyp, sidhuvud, sidfot |
-| `build.py` | Bygger översiktssidorna från `src/`. Se **Bygga översiktssidorna** |
+| `src/maskin.html` | Gemensam mall för maskinsidorna: CSS, logotyp och siluett |
+| `src/maskiner/*.toml` | En datafil per maskin: tekniska data, kolumner, rader med kryss, texter. Filnamnet blir sidans namn |
+| `build.py` | Bygger alla HTML-sidor från `src/`. Se **Bygga webbplatsen** |
 | `.githooks/pre-commit` | Kör `build.py --check` före varje commit |
 | `index.html` | Startsida med ett kort per huvuddel (Examensdelar, Servicescheman). Byggd |
 | `examensdelar.html` | Översikt med ett kort per examensdel. Byggd |
 | `servicescheman.html` | Översikt med ett kort per maskintyp. Byggd |
-| `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg) |
-| `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt) |
-| `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare) |
-| `norcar-a7545.html` | Norcar a7545 (minilastare, diesel) |
+| `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg). Byggd |
+| `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt). Byggd |
+| `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare). Byggd |
+| `norcar-a7545.html` | Norcar a7545 (minilastare, diesel). Byggd |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
 | `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
 
 Alla sidor ligger i rotmappen och länkar till varandra med relativa länkar. Ändra inte filnamn utan att uppdatera länkarna. Maskinfilernas länk "Alla scheman" går till `servicescheman.html`.
 
-## Bygga översiktssidorna
+## Bygga webbplatsen
 
-`index.html`, `examensdelar.html` och `servicescheman.html` byggs från `src/` och ska aldrig redigeras för hand.
+Alla HTML-filer byggs från `src/` och ska aldrig redigeras för hand.
 
-1. Ändra kort i `src/site.toml` eller mallen i `src/layout.html`.
+1. Ändra kort i `src/site.toml`, en maskin i `src/maskiner/<maskin>.toml` eller mallarna `src/layout.html` och `src/maskin.html`.
 2. Kör `python3 build.py`. Det behövs bara Python 3.11 eller senare, inga paket.
-3. Committa både `src/` och de byggda filerna. GitHub Pages serverar de byggda filerna som de är.
+3. Har en maskinsida ändrats: kör `python3 build.py --print` (se **Utskriftskontroll**).
+4. Committa både `src/` och de byggda filerna. GitHub Pages serverar de byggda filerna som de är.
 
-`python3 build.py --check` skriver ingenting. Det felar om en byggd sida inte stämmer med `src/`, om en intern länk i någon HTML-fil är trasig eller om sidfotens adress (`adress` i `site.toml`) saknas i någon HTML-fil. Kontrollen körs automatiskt före varje commit när hooken är aktiverad:
+`python3 build.py --check` skriver ingenting. Det felar om en byggd sida inte stämmer med `src/`, om en HTML-fil i roten inte byggs från `src/`, om en intern länk är trasig eller om sidfotens adress (`adress` i `site.toml`) saknas. Kontrollen körs automatiskt före varje commit när hooken är aktiverad:
 
 ```
 git config core.hooksPath .githooks
@@ -39,7 +42,34 @@ git config core.hooksPath .githooks
 
 Korten numreras automatiskt i den ordning de står i `site.toml`. Ett kort utan `fil` blir gråtonat (`card todo`).
 
-Maskinfilerna (`motorsag.html` med flera) byggs inte. De är handskrivna och fristående, eftersom de är finjusterade för utskrift.
+### Datafil för en maskin
+
+```toml
+namn = "Norcar a7545"            # rubrik, sidhuvud och <title>
+modell = "Norcar a7545"          # fältet "Märke och modell"; tomt = skrivlinje
+sakerhet = "Stäng av ..."        # stycket under 02 Säkerhet
+intervall = "<strong>Intervall:</strong> ..."   # orange ruta på sida 1
+egen_service = ["...", "..."]    # sida 2, tabell 01
+verkstad_rubrik = "Utförs av serviceverkstad"   # sida 2, tabell 02 (valfri)
+verkstad_kolumn = "Serviceåtgärd (auktoriserad Norcar-serviceverkstad)"
+verkstad = ["...", "..."]
+notis_sida2 = "<strong>Motorolja:</strong> ..." # valfri orange ruta på sida 2
+dagbok_text = "Spara servicedagboken ..."
+
+[[tekniska_data]]                # högst fem; utelämna för generella scheman
+rubrik = "Motor"
+text = "Kubota V1505T, diesel<br>1498 cm³, 33 kW"
+
+[[kolumner]]                     # intervallkolumnerna på sida 1
+text = "Dagligen"
+bredd = "17mm"                   # valfri
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån"
+kryss = ["x", "", "", ""]        # en per kolumn: "x" = åtgärd, "vb" = vid behov, "" = tom
+```
+
+Enkla fält måste stå före den första `[[...]]`-tabellen, annars hamnar de i tabellen.
 
 ## Publicera
 
@@ -49,15 +79,15 @@ Maskinfilerna (`motorsag.html` med flera) byggs inte. De är handskrivna och fri
 
 ## Lägga till en ny maskin
 
-1. Kopiera en befintlig maskinfil som utgångspunkt. Välj den som liknar maskinen mest (motor, hjul, trimmer).
-2. Döp filen med små bokstäver och bindestreck: `tillverkare-modell.html`.
+1. Kopiera den datafil i `src/maskiner/` som liknar maskinen mest (motor, hjul, trimmer).
+2. Döp filen med små bokstäver och bindestreck: `tillverkare-modell.toml`. Sidan blir `tillverkare-modell.html`.
 3. Byt ut innehållet enligt **Innehållsregler** nedan.
-4. Lägg till eller byt kortet i `src/site.toml` och kör `python3 build.py` (se **Översikten över servicescheman**).
-5. Skriv ut sidorna till PDF och kontrollera **Utskriftskontroll**.
+4. Ge kortet i `src/site.toml` `fil`, `underrad` och `text` (se **Översikten över servicescheman**).
+5. Kör `python3 build.py --print`.
 
 ## Ersätta en maskin eller manual
 
-Skriv över maskinfilen med samma filnamn, så fortsätter länkarna att fungera. Byt namn eller modell i `<title>`, rubriken, sidhuvudet (`.ctx`), fältet "Märke och modell" och kortet i `src/site.toml` (kör sedan `python3 build.py`). Ta bort en maskin genom att radera filen och dess kort.
+Skriv över datafilen med samma filnamn, så fortsätter länkarna att fungera. Byt `namn` och `modell` och kortet i `src/site.toml`, kör sedan `python3 build.py --print`. Ta bort en maskin genom att radera datafilen, den byggda HTML-filen och kortets `fil`.
 
 ## Innehållsregler
 
@@ -86,7 +116,7 @@ Dessa regler gäller varje ny maskin och gör att schemana blir jämförbara.
 - Handhållna maskiner: före arbete/tankning, efter arbetet, vecka, månad, år, vid behov.
 - Åkmaskiner: före användning, första service (50 h), var 100:e timme.
 
-Markera en åtgärd med `<span class="x">` i cellen (grön ruta). I checklistan används tomma kryssrutor.
+Markera en åtgärd med `"x"` i radens `kryss` (blir en grön ruta). Manualens "vid behov" i en intervallkolumn skrivs `"vb"` och visas som "v.b."; förklara förkortningen i intervallrutan. I checklistan på sida 2 blir det tomma kryssrutor automatiskt.
 
 **Tekniska data** (rutan `.tech`, högst fem fält): motor, olja, tändstift, transmission/ventilspel, bränsle eller batteri. Använd värden från bruksanvisningens kapitel Tekniska data.
 
@@ -107,7 +137,7 @@ Allt ligger inbäddat i varje fil, ingen extern CSS behövs.
 
 **Rubriker:** H1 är versaler med `//` i grönt före. H2 har ett grönt nummer (`01`, `02`) före rubriken.
 
-**Logotyp och siluett** finns som två `<symbol>`-element i början av varje fil (`#optima-logo` och `#optima-sil`), hämtade som vektorer ur den grafiska manualen. Kopiera hela sprite-blocket med när du skapar en ny maskinfil. Använd dem så här:
+**Logotyp och siluett** finns som två `<symbol>`-element (`#optima-logo` och `#optima-sil`), hämtade som vektorer ur den grafiska manualen. De ligger i `src/layout.html` och `src/maskin.html` och bäddas in i varje byggd fil. Använd dem så här:
 
 ```html
 <svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima"><use href="#optima-logo"/></svg>
@@ -122,7 +152,7 @@ Allt ligger inbäddat i varje fil, ingen extern CSS behövs.
 Optima Service & underhåll // Fastighetsskötsel   |  1 / 3  |  Optima Åminnevägen 2A Nykarleby · www.optimaedu.fi
 ```
 
-Byt adress på alla filer samtidigt: i `src/site.toml` och i varje maskinfil. Kör sedan `python3 build.py`. Kontrollen felar om någon fil har en annan adress.
+Adressen står på ett ställe, `adress` i `src/site.toml`. Ändra den där och kör `python3 build.py`.
 
 ## Viktiga klasser
 
@@ -143,8 +173,8 @@ Byt adress på alla filer samtidigt: i `src/site.toml` och i varje maskinfil. K�
 Sidorna är gjorda för att skrivas ut på A4 med 12 mm marginal (`@page{size:A4;margin:12mm}`). I utskrift har varje `.sheet` fast höjd 269 mm. Om innehållet blir för långt hamnar sidfoten på nästa sida.
 
 Så här kontrollerar du:
-1. Skriv ut sidan till PDF (Ctrl+P, A4, marginal Standard, bakgrundsgrafik på).
-2. Det ska bli exakt tre sidor, och varje sida ska ha sidfot med adressen.
+1. Kör `python3 build.py --print`. Den skriver ut varje maskinsida till PDF med chromium och kontrollerar att det blir exakt tre sidor och att sidfoten syns på varje sida. Kräver `chromium` och `poppler-utils`.
+2. Utan verktygen: skriv ut sidan till PDF (Ctrl+P, A4, marginal Standard, bakgrundsgrafik på) och kontrollera samma sak.
 3. Om en sida är för full: slå ihop rader, korta åtgärdstexter eller flytta tekniska data. Ändra inte typstorlek eller marginaler.
 
 Praktisk gräns: runt 15 rader i tabellen på sida 1 tillsammans med ruta för tekniska data och säkerhetsavsnitt, eller runt 18 rader i de två tabellerna på sida 2.

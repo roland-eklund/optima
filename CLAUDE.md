@@ -4,7 +4,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 
 ## Läge just nu
 
-- Översiktssidorna (`index.html`, `examensdelar.html`, `servicescheman.html`) byggs med `python3 build.py` från `src/site.toml` (korten) och `src/layout.html` (mallen). Redigera aldrig de byggda filerna för hand. Kör `python3 build.py` efter varje ändring i `src/` och committa båda. Se `README.md`, Bygga översiktssidorna.
+- **Alla HTML-sidor byggs** med `python3 build.py` från `src/`. Översiktssidorna från `src/site.toml` och `src/layout.html`, maskinsidorna från `src/maskiner/<fil>.toml` och `src/maskin.html`. Redigera aldrig de byggda filerna för hand. Kör `python3 build.py` efter varje ändring i `src/` och committa både `src/` och de byggda filerna. Se `README.md`, Bygga webbplatsen.
 - `index.html` är startsidan med två kort: Examensdelar och Servicescheman. Se `README.md`, Sidstruktur för webbplatsen.
 - `examensdelar.html` har sex examensdelar (tre obligatoriska, tre valbara) ur grundexamen inom rengörings- och fastighetsservicebranschen, kompetensområdet för fastighetsskötsel, OPH-6473-2025 (gäller från 1.8.2026). Inget lektionsmaterial finns ännu. Källa, koder och ePerusteet-länkar finns i `dokument/referenser.md`. En lokal kopia av hela examensgrunden (med yrkeskunskapskrav och bedömning per examensdel) ligger i `dokument/` som JSON. Lägg inte till examensdelar som användaren inte valt.
 - `servicescheman.html` har ett kort per maskintyp (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Översikten över servicescheman.
@@ -12,39 +12,59 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
 - `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
 - `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
-- `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 800046106/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat i PDF:en lästes via markeringarnas koordinater (poppler saknades), inte som bild.
-- Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp och siluett ligger som SVG-`<symbol>` inbäddade i varje fil.
+- `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 800046106/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat lästes via markeringarnas koordinater i PDF:en. Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används.
+- Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp, siluett och CSS finns en gång i `src/maskin.html` och `src/layout.html` och bäddas in i varje byggd fil.
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
 
-Varje maskinfil är en egen, fristående HTML-fil med tre A4-sidor (CSS och sprite inbäddade). Det finns ingen byggprocess. Filerna redigeras direkt.
+Varje byggd maskinfil är en fristående HTML-fil med tre A4-sidor (CSS och sprite inbäddade), så att den kan öppnas och skrivas ut fristående.
 
 ## Väntar på uppgifter
 
 - Gräsklippare Stiga (kort 03): modell och bruksanvisning tas fram senare. Fråga efter modellnamnet innan schemat görs.
 
-## Arbetssätt för ny maskin eller ny manual
+## Arbetssätt: användaren lägger in en bruksanvisning, Claude gör resten
 
-1. Be mig lägga bruksanvisningen (PDF) i mappen `dokument/` om den inte redan finns där. Hämta den inte från nätet utan att fråga. Fyll i manualens nummer, utgåva och filnamn i tabellen i `dokument/referenser.md`. Mappen `dokument/` är lokal och ignoreras av git, så commit-meddelandet måste ange manualens nummer och utgåva.
-2. Hitta kapitlet för skötsel, underhåll och tekniska data. Rendera serviceschemats sidor som bilder och läs kolumnerna visuellt. Text som dras ur PDF tappar ofta vilken kolumn en markering sitter i.
-3. Kontrollera motortypen (tvåtakt eller fyrtakt) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
-4. Utelämna poster som manualen bara kopplar till andra modeller (AWD, lampor, uppsamlare med mera). Skriv i svaret vad du utelämnade.
-5. Dela upp åtgärderna: det användaren kan göra själv på sida 1, det som manualen hänvisar till återförsäljare eller serviceverkstad i en egen tabell på sida 2.
-6. Kopiera den maskinfil som liknar mest och byt innehåll. Ge maskintypens kort i `src/site.toml` en `fil`, `underrad` och `text` (eller lägg till ett nytt kort om typen saknas) och kör `python3 build.py`.
-7. Skriv ut alla tre sidorna till PDF och kontrollera att varje sida har sidfot (se `README.md`, Utskriftskontroll). Rendera gärna med Playwright eller Chrome och titta på bilderna.
-8. Sammanfatta för mig: vilka intervall och värden som kom från manualen, vad som utelämnades och eventuella oklara punkter (till exempel motsägelser i manualen).
+Användaren lägger in en bruksanvisning (PDF) i chatten, ibland med modellnamn. Då gör Claude hela flödet utan att fråga i onödan:
+
+1. Kopiera PDF:en till `dokument/` med ett beskrivande filnamn (`Tillverkare_Modell_manualnummer_språk.pdf`). Hämta aldrig manualer från nätet utan att fråga. Fyll i maskin, modell, manualens nummer och utgåva, filnamn och schemafil i tabellen i `dokument/referenser.md`.
+2. Hitta kapitlen för serviceschema, skötsel och tekniska data. Rendera schemasidorna som bilder (`pdftoppm -r 110 -png -f N -l N fil.pdf ut`) och läs kolumnerna visuellt med Read. Text som dras ur PDF tappar ofta vilken kolumn en markering sitter i. Manualer på andra språk (finska, engelska med flera) översätts till enkel svenska.
+3. Kontrollera motortypen (tvåtakt, fyrtakt, diesel, el) och vad som faktiskt finns på modellen. Skriv inget om ventiler, motorolja eller filter som modellen inte har.
+4. Dela upp åtgärderna: det användaren kan göra själv på sida 1, det som manualen hänvisar till återförsäljare eller serviceverkstad i tabellen `verkstad` på sida 2.
+5. Skapa `src/maskiner/<tillverkare-modell>.toml`. Utgå från den datafil som liknar mest (handhållen: `stihl-fs91.toml`; åkmaskin med timintervall: `husqvarna-r214tc.toml` eller `norcar-a7545.toml`). Ge maskintypens kort i `src/site.toml` `fil`, `underrad` och `text`.
+6. Kör `python3 build.py --print`. Den bygger allt och skriver ut varje maskinsida till PDF: exakt tre sidor, sidfot på varje. Är en sida för full: korta radtexter eller slå ihop rader med samma kryss, ändra aldrig typstorlek eller marginaler. Titta på sida 1 och 2 som bild innan du är klar.
+7. Committa med manualens nummer och utgåva i meddelandet och pusha till `main` (se Behörighet).
+8. Sammanfatta för användaren: vilka intervall och värden som kom från manualen, vad som utelämnades, vilka antaganden som gjordes och oklara punkter (till exempel motsägelser i manualen).
+
+### Standardval (fråga inte om dessa, redovisa dem i sammanfattningen)
+
+- **Tillval** (hytt, uppsamlare, lampor, AWD med mera): utelämnas, om användaren inte sagt att maskinen har dem.
+- **Maskintyp:** maskinen läggs på det befintliga gråtonade kortet för typen i `src/site.toml`. Saknas typen läggs ett nytt kort sist i den grupp som passar bäst.
+- **Motsägelser i manualen:** värdet i kapitlet Tekniska data används. Motsägelsen redovisas.
+- **"Vid behov"-markeringar** i manualens schema skrivs som `"vb"` i `kryss` (visas som "v.b."). Förklara "v.b." i intervallrutan.
+- **Värden som saknas** i manualen (till exempel däcktryck): skriv "se bruksanvisningen" eller utelämna. Hitta aldrig på.
+
+### Fråga alltid
+
+- **Flera modeller i samma manual** och användaren har inte sagt vilken: fråga vilken modell innan schemat görs.
+- **Ersätta en befintlig maskin** med en annan modell: fråga först.
+
+## Behörighet
+
+- Claude får committa och pusha till `main` utan att fråga när `python3 build.py --print` är godkänd (beslut av användaren 2026-12-15). Gäller nya maskiner, nya manualer och ändringar i scheman och översiktssidor. Allt annat som ändrar strukturen, tar bort innehåll eller rör examensdelarna: fråga först.
 
 ## Regler
 
 - Lektionsmaterial bygger på examensgrundens yrkeskunskapskrav och bedömning. Ange examensdelens kod och examensgrundens diarienummer i commit-meddelandet.
 
-- Kör `python3 build.py --check` före commit (hooken i `.githooks/` gör det om `git config core.hooksPath .githooks` är satt i klonen).
+- Kör `python3 build.py --check` före commit (hooken i `.githooks/` gör det om `git config core.hooksPath .githooks` är satt i klonen). Kör `--print` när en maskinsida har ändrats.
+- Verktyg som krävs: Python 3.11+, `chromium` och `poppler-utils` (finns installerade på användarens maskin).
 
 - Hitta inte på intervall eller tekniska värden. Står något inte i manualen, skriv "se bruksanvisningen" eller fråga mig.
 - Ändra inte färger, typsnitt, logotypens form eller sidstrukturen. Allt ska se likadant ut från maskin till maskin.
-- Ändra aldrig bara en fil när något är gemensamt (adress, sidfot, färger). Uppdatera alla maskinfiler och `src/`, kör sedan `python3 build.py`.
+- Gemensamma saker (adress, sidfot, färger, CSS) ändras på ett ställe i `src/` och byggs ut till alla filer med `python3 build.py`. Adressen står i `src/site.toml`.
 - Behåll filnamnen om en befintlig maskin ersätts, så att länkarna fortsätter fungera.
 - Commit-meddelanden ska ange vilken manual och utgåva ändringen bygger på.
 
 ## Om något är oklart
 
-Fråga mig hellre än att gissa, särskilt om modellvarianter (flera modeller i samma manual) och om vad som är verkstadsarbete.
+Fråga hellre än att gissa när något inte täcks av standardvalen ovan, särskilt om modellvarianter och om vad som är verkstadsarbete.

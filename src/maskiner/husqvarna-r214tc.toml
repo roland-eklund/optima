@@ -1,0 +1,118 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+namn = "Husqvarna R 214TC"
+modell = "Husqvarna R 214TC"
+sakerhet = "Läs säkerhetskapitlet i bruksanvisningen före allt underhåll. Stäng av motorn och låt maskinen svalna. Använd inte högtryckstvätt."
+intervall = "<strong>Intervall:</strong> Olja och oljefilter byts första gången efter 50 timmar eller ett år, därefter var 100:e timme eller en gång per år. Åtgärder som ska utföras av godkänd Husqvarna-serviceverkstad finns samlade på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt motorolja (1,7 l med filter) och oljefilter – 100 h eller en gång per år",
+  "Byt tändstift (HQT-7, 0,75 mm) och bränslefilter",
+  "Rengör luftfiltret; byt luftfiltret vid 100 h",
+  "Kontrollera transmissionens oljenivå, däcktryck och batteri",
+  "Slipa eller byt knivar; kontrollera klipphöjd, lutning och marktryck",
+  "Kontrollera neutralläge, knivaktivering, säte, lyft och bromsfunktion",
+  "Rengör produkten och klippaggregatet",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (godkänd Husqvarna-serviceverkstad)"
+verkstad = [
+  "Hydraulslangar, kopplingar och bränsleslang – kontrollera, rengör, byt vid behov",
+  "Remmar och spännhjul – kontrollera",
+  "Styrvajer i ramtunneln och övriga vajrar – inspektera, smörj, justera",
+  "Skruvar och muttrar – kontrollera åtdragningsmoment",
+  "Smörj säte, kedjor, pedaler, remspännare, hjul och klipplager samt drivhjulsaxlar",
+  "Hydrostatisk transmission – kontrollera kylflänsar och kylfläkt; rengör motor och transmission",
+  "Ljuddämpare och värmedeflektor – kontrollera",
+  "Parkeringsbroms – kontrollera och justera",
+  "Motorvarvtal (2 900 ± 100 varv/min) och drivning framåt/bakåt – kontrollera",
+  "Byt olja i transmissionen (2,1 l SAE 10W-30) – första service och 200 h",
+]
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje service och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "HV586AE, 586 cm³<br>12 kW"
+
+[[tekniska_data]]
+rubrik = "Motorolja"
+text = "1,7 l med filter<br>SAE 30 / 5W-30 / 10W-40"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "HQT-7<br>Avstånd 0,75 mm"
+
+[[tekniska_data]]
+rubrik = "Transmission"
+text = "K46H, 2,1 l<br>SAE 10W-30"
+
+[[tekniska_data]]
+rubrik = "Batteri / däck"
+text = "12 V 24 Ah<br>60 kPa"
+
+[[kolumner]]
+text = "Före<br>användning"
+bredd = "20mm"
+
+[[kolumner]]
+text = "Första service<br>50&nbsp;h"
+bredd = "20mm"
+
+[[kolumner]]
+text = "Var 100:e<br>timme"
+bredd = "20mm"
+
+[[rader]]
+text = "<b>Läckage</b> – kontrollera bränsle och olja; <b>rengör</b> produkten och klippaggregatets insida"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Motor och ljuddämpare</b> – rengör; kontrollera att kylluftintaget inte är igensatt"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Säkerhetsanordningar, bromsar och styrvajrar</b> – kontrollera och testa"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Knivar</b> – inspektera; slipa eller byt vid behov"
+kryss = ["x", "", "x"]
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Transmissionsolja</b> – kontrollera nivån"
+kryss = ["x", "", "x"]
+
+[[rader]]
+text = "<b>Däcktryck</b> – 60 kPa (0,6 bar) på alla fyra"
+kryss = ["", "x", "x"]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör vid första service, byt var 100:e timme"
+kryss = ["", "x", "x"]
+
+[[rader]]
+text = "<b>Bränslefilter</b> – byt"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Motorolja och oljefilter</b> – byt (1,7 l med filter)"
+kryss = ["", "x", "x"]
+
+[[rader]]
+text = "<b>Tändstift</b> – byt (HQT-7, avstånd 0,75 mm)"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Batteri</b> – kontrollera och ladda vid behov"
+kryss = ["", "x", "x"]
+
+[[rader]]
+text = "<b>Klippaggregat</b> – rengör ytor och kåpor; kontrollera klipphöjd och lutning"
+kryss = ["", "x", "x"]
+
+[[rader]]
+text = "<b>Neutralläge, knivaktivering, säte, lyft, drivning/broms</b> – kontrollera"
+kryss = ["", "x", "x"]

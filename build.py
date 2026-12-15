@@ -1,7 +1,16 @@
 #!/usr/bin/env python3
-"""Bygger översiktssidorna från src/layout.html och src/site.toml.
+"""Bygger webbplatsen från src/.
 
-    python3 build.py           skriver index.html, examensdelar.html, servicescheman.html
+  Översiktssidorna (index.html, examensdelar.html, servicescheman.html)
+  byggs från src/layout.html och src/site.toml.
+  Maskinsidorna (<maskin>.html) byggs från src/maskin.html och en datafil
+  per maskin i src/maskiner/<maskin>.toml.
+
+    python3 build.py           skriver alla byggda sidor
+    python3 build.py --print   bygger och skriver ut varje maskinsida till PDF
+                               med chromium; felar om en sida inte blir exakt
+                               tre A4-sidor med sidfot på varje (kräver
+                               chromium och poppler-utils)
     python3 build.py --check   skriver inget; felar om sidorna inte är byggda,
                                om en intern länk är trasig eller om sidfotens
                                adress skiljer sig i någon HTML-fil
@@ -12,7 +21,10 @@ GitHub Pages serverar dem som de är. Redigera aldrig de byggda filerna för han
 import html.parser
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -70,6 +82,81 @@ def grouped(p, start=1):
     return parts
 
 
+X = '<span class="x" role="img" aria-label="X"></span>'
+CB = '<td class="c"><span class="cb"></span></td><td class="c"><span class="cb"></span></td><td></td></tr>'
+MARK = {"x": X, "vb": "<small>v.b.</small>", "": ""}
+FOOT_L = '<span class="l"><b>Optima</b> Service &amp; underhåll <b class="sl">//</b> Fastighetsskötsel</span>'
+
+
+def checklist(rubrik, rader):
+    return ('<table class="cl"><thead><tr><th>' + rubrik + '</th><th class="c">Utförd</th>'
+            '<th class="c">Ej aktuell</th><th>Anmärkning</th></tr></thead><tbody>'
+            + "".join(f"<tr><td>{r}</td>{CB}" for r in rader) + "</tbody></table>")
+
+
+def machine(template, adress, m):
+    """En maskinsida med tre A4-sidor: serviceschema, årsservice, servicedagbok."""
+    namn, modell = m["namn"], m.get("modell", "")
+    ctx = m.get("ctx", namn.upper())
+    top = ('<header class="top"><svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima">'
+           f'<use href="#optima-logo"/></svg><span class="ctx">MASKINUNDERHÅLL <b>//</b> {ctx}</span></header>')
+
+    def end(nr):
+        return ('<div class="deco"><svg aria-hidden="true"><use href="#optima-sil" width="100%" height="100%"/></svg></div>'
+                f'<footer class="foot">{FOOT_L}<span class="pg">{nr} / 3</span>'
+                f'<span class="r"><b>Optima</b> {adress}</span></footer></section>')
+
+    blank = "__________________"
+    modell_p1 = f"{modell} &nbsp;" if modell else blank
+    tech = ""
+    if m.get("tekniska_data"):
+        tech = '<div class="tech">' + "".join(f'<div><b>{t["rubrik"]}</b>{t["text"]}</div>'
+                                              for t in m["tekniska_data"]) + "</div>\n"
+    ths = "".join(f'<th class="c"{f" style=\"width:{k['bredd']}\"" if k.get("bredd") else ""}>{k["text"]}</th>'
+                  for k in m["kolumner"])
+    for r in m["rader"]:
+        if len(r["kryss"]) != len(m["kolumner"]):
+            raise SystemExit(f"{namn}: raden '{r['text'][:40]}' har fel antal kryss")
+    trs = "".join("<tr><td>" + r["text"] + "</td>"
+                  + "".join(f'<td class="c">{MARK.get(k, k)}</td>' for k in r["kryss"]) + "</tr>"
+                  for r in m["rader"])
+    s1 = (f'<section class="sheet">{top}<h1>Serviceschema – {namn}</h1>\n'
+          f'<p><strong>Märke och modell:</strong> {modell_p1} <strong>Serienummer:</strong> {blank}</p>\n'
+          f'<p><strong>Maskinnummer:</strong> {blank} <strong>Ansvarig:</strong> {blank}</p>\n{tech}'
+          '<h2><span class="n">01</span> Regelbundet underhåll</h2>\n'
+          f'<table class="svc"><thead><tr><th>Serviceåtgärd</th>{ths}</tr></thead><tbody>{trs}</tbody></table>\n'
+          '<h2><span class="n">02</span> Säkerhet</h2>\n'
+          f'<p>{m["sakerhet"]}</p>\n<p class="note">{m["intervall"]}</p>\n{end(1)}')
+
+    if m.get("verkstad"):
+        p2 = ('<h2><span class="n">01</span> Egen service</h2>\n' + checklist("Serviceåtgärd", m["egen_service"])
+              + f'\n<h2><span class="n">02</span> {m["verkstad_rubrik"]}</h2>\n'
+              + checklist(m["verkstad_kolumn"], m["verkstad"]))
+    else:
+        p2 = checklist("Serviceåtgärd", m["egen_service"])
+    if m.get("notis_sida2"):
+        p2 += f'\n<p class="note">{m["notis_sida2"]}</p>'
+    s2 = (f'<section class="sheet">{top}<h1>Årsservice – checklista</h1>\n'
+          f'<p><strong>Datum:</strong> {blank} <strong>Drifttimmar:</strong> {blank}</p>\n'
+          '<p><strong>Utförd av:</strong> _________________________________________________</p>\n'
+          f'{p2}\n<p><strong>Utbytta delar / material:</strong></p>{"<hr />" * m.get("linjer_utbytta", 1)}\n'
+          '<p><strong>Maskinens skick:</strong> ☐ Godkänd för användning &nbsp; ☐ Kräver reparation</p>\n'
+          f'<p><strong>Signatur:</strong> {blank} <strong>Nästa service:</strong> {blank}</p>\n{end(2)}')
+
+    jrow = "<tr><td> <br><br><br></td><td></td><td></td><td></td><td></td></tr>"
+    s3 = (f'<section class="sheet journal">{top}<h1>Servicedagbok – Årsservice</h1>\n'
+          f'<p><strong>Maskinnummer:</strong> {blank} <strong>Märke/modell:</strong> {modell or blank}</p>\n'
+          f'<p>{m["dagbok_text"]}</p>\n'
+          '<table><colgroup>' + '<col style="width:20%"/>' * 5 + '</colgroup><thead><tr><th>Datum / år</th>'
+          '<th>Drifttimmar</th><th>Utförd service och utbytta delar</th><th>Anmärkningar / nästa service</th>'
+          f'<th>Signatur</th></tr></thead><tbody>{jrow * 8}</tbody></table>\n'
+          f'<p><strong>Övriga anteckningar:</strong></p><hr /><hr />\n{end(3)}')
+
+    body = ('<div class="toolbar"><a class="back" href="servicescheman.html">&larr; Alla scheman</a>'
+            '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + s1 + "\n" + s2 + "\n" + s3)
+    return template.replace("{{title}}", f"{namn} – serviceschema").replace("{{body}}", body)
+
+
 def build():
     site = tomllib.loads((SRC / "site.toml").read_text(encoding="utf-8"))
     layout = (SRC / "layout.html").read_text(encoding="utf-8")
@@ -90,6 +177,11 @@ def build():
 
     m = site["servicescheman"]
     pages[m["fil"]] = page(layout, adress, m, "\n".join(grouped(m)))
+
+    template = (SRC / "maskin.html").read_text(encoding="utf-8")
+    for f in sorted((SRC / "maskiner").glob("*.toml")):
+        data = tomllib.loads(f.read_text(encoding="utf-8"))
+        pages[f.stem + ".html"] = machine(template, adress, data)
     return site, pages
 
 
@@ -109,8 +201,10 @@ def check(site, pages):
     for name, content in pages.items():
         f = ROOT / name
         if not f.exists() or f.read_text(encoding="utf-8") != content:
-            errors.append(f"{name} är inte byggd från src/ (kör python3 build.py)")
+            errors.append(f"{name} är inte byggd från src/ eller har ändrats för hand (kör python3 build.py)")
     for f in sorted(ROOT.glob("*.html")):
+        if f.name not in pages:
+            errors.append(f"{f.name} byggs inte från src/ (lägg till en datafil i src/maskiner/)")
         text = f.read_text(encoding="utf-8")
         if site["adress"] not in text:
             errors.append(f"{f.name}: sidfotens adress saknas eller skiljer sig")
@@ -122,6 +216,31 @@ def check(site, pages):
     return errors
 
 
+def print_check(site, pages):
+    """Skriver ut varje maskinsida till PDF och kontrollerar sidantal och sidfot."""
+    tools = {t: shutil.which(t) for t in ("chromium", "pdfinfo", "pdftotext")}
+    if not all(tools.values()):
+        return ["--print kräver chromium och poppler-utils (sudo apt install chromium poppler-utils)"]
+    errors = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for name in sorted(n for n in pages if (SRC / "maskiner" / (n[:-5] + ".toml")).exists()):
+            pdf = pathlib.Path(tmp) / (name + ".pdf")
+            subprocess.run([tools["chromium"], "--headless", "--no-sandbox", "--disable-gpu",
+                            "--no-pdf-header-footer", f"--print-to-pdf={pdf}", (ROOT / name).as_uri()],
+                           capture_output=True, timeout=120)
+            info = subprocess.run([tools["pdfinfo"], str(pdf)], capture_output=True, text=True).stdout
+            n = int(re.search(r"Pages:\s+(\d+)", info).group(1)) if "Pages:" in info else 0
+            if n != 3:
+                errors.append(f"{name}: utskriften blev {n} sidor, ska vara 3")
+            for p in range(1, n + 1):
+                text = subprocess.run([tools["pdftotext"], "-f", str(p), "-l", str(p), str(pdf), "-"],
+                                      capture_output=True, text=True).stdout
+                if site["adress"].split(" ·")[0] not in text:
+                    errors.append(f"{name}: sidfoten syns inte på sida {p} (sidan är för full)")
+            print("utskrift:", name, f"{n} sidor")
+    return errors
+
+
 def main():
     site, pages = build()
     if "--check" not in sys.argv:
@@ -129,6 +248,8 @@ def main():
             (ROOT / name).write_text(content, encoding="utf-8")
             print("byggd:", name)
     errors = check(site, pages)
+    if "--print" in sys.argv:
+        errors += print_check(site, pages)
     for e in errors:
         print("FEL:", e)
     print("OK" if not errors else f"{len(errors)} fel")

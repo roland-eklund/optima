@@ -1,0 +1,119 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+namn = "Norcar a7545"
+modell = "Norcar a7545"
+sakerhet = "Stäng av med huvudströmbrytaren och låt maskinen svalna före service. Ta bort redskapet och stötta lyftbommen med servicestödet. Använd handskar och skyddsglasögon. Maskinen innehåller brandfarliga vätskor."
+intervall = "<strong>Intervall:</strong> Första service inom 50 timmar, sedan var 200:e timme eller var 12:e månad. <em>v.b.</em> = vid behov. Ventilspel och hydraultryck görs av Norcar-serviceverkstad, se sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt motorolja (cirka 5 l, API CE 10W-30) och oljefilter",
+  "Byt bränslefilter och förfilter; kontrollera bränsleslangarna",
+  "Byt luftfiltrets filterinsats",
+  "Byt hydraulolja (VG46) samt returfilter och sugfilter",
+  "Kontrollera hydraulslangar, kopplingar och batteri",
+  "Kontrollera lyftbommens glidbitar och midjeledens spel",
+  "Byt kylvätska vid behov (SAE J814)",
+  "Smörj alla smörjpunkter och rengör maskinen",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (auktoriserad Norcar-serviceverkstad)"
+verkstad = [
+  "Ventilspel – kontrollera och justera vid behov",
+  "Hydraultryck – ändras aldrig; kontrolleras och justeras bara av behörig personal",
+]
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje service och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Kubota V1505T, diesel<br>1498 cm³, 33 kW"
+
+[[tekniska_data]]
+rubrik = "Motorolja"
+text = "Cirka 5 l<br>API CE 10W-30"
+
+[[tekniska_data]]
+rubrik = "Hydraulolja"
+text = "VG46, mineralbaserad<br>35 l"
+
+[[tekniska_data]]
+rubrik = "Kylvätska"
+text = "SAE J814<br>Cirka 7 l"
+
+[[tekniska_data]]
+rubrik = "Bränsle / batteri"
+text = "Diesel EN 590, 20 l<br>12 V 53 Ah"
+
+[[kolumner]]
+text = "Dagligen"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Varje<br>vecka"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Första service<br>inom 50&nbsp;h"
+bredd = "20mm"
+
+[[kolumner]]
+text = "Var 200:e h /<br>var 12:e mån"
+bredd = "20mm"
+
+[[rader]]
+text = "<b>Maskinen</b> – rengör; kylaren med vattenslang eller tryckluft"
+kryss = ["vb", "", "", ""]
+
+[[rader]]
+text = "<b>Smörjpunkter</b> – smörj alla 19 punkter (bild 6) med kalciumbaserat fett"
+kryss = ["vb", "x", "", ""]
+
+[[rader]]
+text = "<b>Däck</b> – kontrollera"
+kryss = ["", "x", "", ""]
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån (motorn avstängd minst 5 minuter)"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Motorolja och oljefilter</b> – byt (cirka 5 l)"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Kylvätska</b> – kontrollera nivån i expansionskärlet; byt vid behov"
+kryss = ["", "x", "", "vb"]
+
+[[rader]]
+text = "<b>Luftfilter</b> – byt filterinsatsen"
+kryss = ["", "", "vb", "x"]
+
+[[rader]]
+text = "<b>Bränslefilter och förfilter</b> – byt; kontrollera bränsleslangarna"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Hydraulolja</b> – kontrollera nivån med mätstickan (plant underlag)"
+kryss = ["", "x", "", ""]
+
+[[rader]]
+text = "<b>Hydraulolja, returfilter och sugfilter</b> – byt"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Hydraulslangar och kopplingar</b> – kontrollera; byt skadade slangar direkt"
+kryss = ["", "", "", "x"]
+
+[[rader]]
+text = "<b>Säkerhetssystem</b> – testa (se bruksanvisningen, punkt 15)"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Batteri</b> – kontrollera fastsättning, poler och kablar"
+kryss = ["", "", "", "x"]
+
+[[rader]]
+text = "<b>Lyftbom</b> – kontrollera glidbitarnas spel och tjocklek"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Midjeled</b> – kontrollera spelet; byt om spelet är större än 2 mm"
+kryss = ["", "", "x", "x"]

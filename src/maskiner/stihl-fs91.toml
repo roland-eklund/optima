@@ -1,0 +1,123 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+namn = "STIHL FS 91"
+modell = "STIHL FS 91"
+sakerhet = "Stäng av motorn, låt den svalna och dra av tändkabelskon före underhåll. Använd skyddshandskar vid arbete med skärverktyg. Använd inte en defekt maskin."
+intervall = "<strong>Intervall:</strong> Uppgifterna gäller normala användningsförhållanden. Vid försvårade förhållanden (mycket damm) och längre arbetstider ska intervallen förkortas. Åtgärder som ska utföras av auktoriserad STIHL-återförsäljare finns samlade på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller",
+  "Byt luftfilter vid märkbar effektförlust (håller normalt över ett år)",
+  "Kontrollera tändstift (STIHL ZK H 10, 0,5 mm); byt var 100:e drifttimme",
+  "Kontrollera tomgången (2 800 varv/min) – skärverktyget får inte rotera",
+  "Kontrollera drevfett (var 25:e drifttimme, max 5 g) och fyll på vid behov",
+  "Rengör bränsletank och kylluftsintag",
+  "Kontrollera vibrationsdämpare, skruvar och muttrar",
+  "Kontrollera skärverktyg, skydd och kniv; slipa eller byt",
+  "Byt skadad säkerhetsetikett; utför avslutande funktionskontroll",
+]
+verkstad_rubrik = "Utförs av återförsäljare"
+verkstad_kolumn = "Serviceåtgärd (auktoriserad STIHL-återförsäljare)"
+verkstad = [
+  "Rengör cylinderflänsar (årligen)",
+  "Kontrollera/byt sughuvud i bränsletanken (årligen eller vid skada)",
+  "Kontrollera ventilspel, in/ut 0,10 mm (vid låg effekt eller högt startmoment)",
+  "Kontrollera ljuddämparen (sotbeläggning) vid ojämn gång",
+  "Rengör förbränningskammaren (var 150:e drifttimme)",
+  "Byt skadade vibrationsdämpare, reparera bränslehandpump (vid skada)",
+  "Kontrollera skärverktygets balans efter slipning",
+]
+notis_sida2 = "<strong>Motorolja:</strong> FS 91 har fyrtaktsmotor med blandningssmörjning. Motorn smörjs av tvåtaktsoljan i bränsleblandningen (1:50), så det finns inget separat motoroljebyte eller oljefilter."
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Fyrtakt, 28,4 cm³<br>0,95 kW"
+
+[[tekniska_data]]
+rubrik = "Tomgång"
+text = "2 800 varv/min"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "STIHL ZK H 10<br>Avstånd 0,5 mm"
+
+[[tekniska_data]]
+rubrik = "Ventilspel"
+text = "In/ut 0,10 mm"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Bensin + tvåtaktsolja 1:50<br>Tank 0,71 l"
+
+[[kolumner]]
+text = "Före arbete / tankning"
+
+[[kolumner]]
+text = "Efter arbetet"
+
+[[kolumner]]
+text = "Vecka"
+
+[[kolumner]]
+text = "Månad"
+
+[[kolumner]]
+text = "År"
+
+[[kolumner]]
+text = "Vid behov / fel"
+
+[[rader]]
+text = "<b>Hela maskinen</b> – visuell kontroll (skick, täthet) före arbetet, rengör efteråt"
+kryss = ["x", "x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Manöverhandtag</b> – funktionskontroll (gas, spärr, stoppknapp)"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Skärverktyg</b> – visuell kontroll, kontrollera att det sitter fast"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Metallskärverktyg</b> – slipa"
+kryss = ["x", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Vibrationsdämpare</b> – kontrollera"
+kryss = ["x", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Bränslehandpump</b> – kontrollera (om sådan finns)"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Förgasare</b> – kontrollera tomgången – skärverktyget får inte rotera"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Kylluftsintag</b> – visuell kontroll efter arbetet, rengör vid behov"
+kryss = ["", "x", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Drev</b> – kontrollera drevfett (var 25:e drifttimme)"
+kryss = ["", "", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – visuell kontroll"
+kryss = ["", "", "", "x", "", "x"]
+
+[[rader]]
+text = "<b>Tändstift</b> – ställ in elektrodavstånd (0,5 mm)"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Bränsletank</b> – rengör"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Skruvar och muttrar</b> – dra åt åtkomliga (ej inställningsskruvar)"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Säkerhetsetikett</b> – byt ut om skadad"
+kryss = ["", "", "", "", "", "x"]
