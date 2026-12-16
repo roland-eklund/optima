@@ -119,6 +119,29 @@ Dessa regler gäller varje ny maskin och gör att schemana blir jämförbara.
 - Åtgärder som manualen hänvisar till återförsäljare eller serviceverkstad samlas i en egen tabell på sida 2 (rubrik "Utförs av återförsäljare" eller "Utförs av serviceverkstad").
 - Sida 1 ska ha en rad i intervallrutan som hänvisar till sida 2.
 
+### Datafil för ett aggregat
+
+Ett aggregat (redskap till en maskin, till exempel slaghack eller snöblad) har en egen datafil i `src/aggregat/<tillverkare-namn>.toml`. Det blir en A4-sida sist i maskinens schema, efter sidan med smörjpunkter. Sidan har tekniska data, tabellen "01 Kontroller" och "02 Smörjpunkter" med bild och numrerad lista.
+
+```toml
+maskin = "norcar-a7236"          # maskinens datafil utan .toml
+ordning = 1                      # ordning bland maskinens aggregat
+rubrik = "Norcar snöblad 140"    # unik, kort rubrik
+namn = "Snöblad 140 cm"
+modell = "Norcar snöblad 140 cm, nr 8000262"
+notis = "<strong>Källa:</strong> ..."           # orange ruta: källa och förbehåll
+
+[[tekniska_data]]                # högst fem
+[[kolumner]]                     # t.ex. Före användning, Efter användning, Före säsongen
+[[rader]]                        # text och kryss som för maskiner
+
+[smorjpunkter]
+bild = "bilder/aggregat-norcar-snoblad.svg"     # SVG eller PNG under src/, bäddas in
+alt = "..."
+text = "..."
+punkter = ["...", "..."]
+```
+
 **Sidstruktur** (tre A4-sidor, fyra med `[smorjpunkter]`)
 
 | Sida | Innehåll |
@@ -127,6 +150,7 @@ Dessa regler gäller varje ny maskin och gör att schemana blir jämförbara.
 | 2 | Sidhuvud "ÅRSSERVICE – CHECKLISTA // modell", rubrik, fält för datum, drifttimmar och utförd av, tabell "01 Egen service", tabell "02 Utförs av återförsäljare/serviceverkstad", ruta för olja eller smörjning, utbytta delar, maskinens skick, signatur och nästa service |
 | 3 | Sidhuvud "SERVICEDAGBOK // modell", rubrik, tabell med fem kolumner (datum/år, drifttimmar, utförd service och utbytta delar, anmärkningar/nästa service, signatur) och övriga anteckningar |
 | 4 | Valfri. Sidhuvud "SMÖRJPUNKTER // modell", rubrik, bild från bruksanvisningen med numrerad lista |
+| 5– | En sida per aggregat i `src/aggregat/` (sidhuvud "AGGREGAT // modell") |
 
 **Kolumner i tabellen på sida 1** följer manualens intervall. Använd manualens egna indelning, till exempel:
 - Handhållna maskiner: före arbete/tankning, efter arbetet, vecka, månad, år, vid behov.

@@ -1,0 +1,75 @@
+# Aggregat till minilastaren. Källa: norcar.com, Snöblad (140 cm), nr 8000262 (läst 2026-12-16). Ingen manual.
+# Kantvingar (8000291) är tillval och utelämnade.
+maskin = "norcar-a7236"
+ordning = 4
+rubrik = "Norcar snöblad 140"
+namn = "Snöblad 140 cm"
+modell = "Norcar snöblad 140 cm, nr 8000262"
+notis = "<strong>Källa:</strong> Norcars produktsida för Snöblad 140 cm (nr 8000262). Kantvingar är tillval och finns inte med. Ingen manual från tillverkaren finns. Checklistan är allmän och smörjpunkterna är ett förslag: kontrollera på aggregatet var nipplarna sitter. Fråga återförsäljaren om fett och intervall. <em>v.b.</em> = vid behov."
+
+[[tekniska_data]]
+rubrik = "Nummer"
+text = "8000262"
+
+[[tekniska_data]]
+rubrik = "Bredd"
+text = "140 cm"
+
+[[tekniska_data]]
+rubrik = "Svängning"
+text = "±28°<br>hydraulisk"
+
+[[tekniska_data]]
+rubrik = "Slitstål"
+text = "Vändbart, AR500<br>ena sidan kamskär"
+
+[[tekniska_data]]
+rubrik = "Vikt"
+text = "135 kg"
+
+[[kolumner]]
+text = "Före<br>användning"
+
+[[kolumner]]
+text = "Efter<br>användning"
+
+[[kolumner]]
+text = "Före<br>säsongen"
+
+[[rader]]
+text = "<b>Slitstål</b> – kontrollera slitaget; vänd eller byt när det är nött"
+kryss = ["x", "", "x"]
+
+[[rader]]
+text = "<b>Fjäderutlösning</b> – bladet fjädrar tillbaka; fjädrarna är hela"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Svängning</b> – bladet svänger åt båda håll; svängcylindern läcker inte"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Hydraulslangar och kopplingar</b> – inga läckor eller skador; rengör kopplingarna"
+kryss = ["x", "x", ""]
+
+[[rader]]
+text = "<b>Rengöring</b> – spola bort salt, sand och grus"
+kryss = ["", "x", ""]
+
+[[rader]]
+text = "<b>Stödtallrik och skruvar</b> – kontrollera slitage; efterdra skruvar"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Smörjpunkter</b> – smörj punkt 1–3 med fettspruta"
+kryss = ["vb", "", "x"]
+
+[smorjpunkter]
+bild = "bilder/aggregat-norcar-snoblad.svg"
+alt = "Ritning av snöbladet sett ovanifrån med föreslagna smörjpunkter"
+text = "Sänk bladet till marken och stäng av minilastaren före smörjning."
+punkter = [
+  "Vridcentrum",
+  "Svängcylinderns fästen, båda ändar",
+  "Fjäderutlösningens leder",
+]

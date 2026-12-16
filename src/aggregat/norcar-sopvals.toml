@@ -1,0 +1,74 @@
+# Aggregat till minilastaren. Källa: norcar.com, Sopvals 1200 öppen, nr 870125 (läst 2026-12-16). Ingen manual.
+maskin = "norcar-a7236"
+ordning = 2
+rubrik = "Norcar sopvals 1200"
+namn = "Sopvals 1200 öppen"
+modell = "Norcar sopvals 1200 öppen, nr 870125"
+notis = "<strong>Källa:</strong> Norcars produktsida för Sopvals 1200 öppen (nr 870125). Ingen manual från tillverkaren finns. Checklistan är allmän och smörjpunkterna är ett förslag: kontrollera på aggregatet var nipplarna sitter. Fråga återförsäljaren om fett och intervall. <em>v.b.</em> = vid behov."
+
+[[tekniska_data]]
+rubrik = "Nummer"
+text = "870125"
+
+[[tekniska_data]]
+rubrik = "Arbetsbredd"
+text = "120 cm<br>bredd 134 cm"
+
+[[tekniska_data]]
+rubrik = "Borste"
+text = "Ø 50 cm"
+
+[[tekniska_data]]
+rubrik = "Svängning"
+text = "±30°<br>mekanisk"
+
+[[tekniska_data]]
+rubrik = "Vikt"
+text = "215 kg"
+
+[[kolumner]]
+text = "Före<br>användning"
+
+[[kolumner]]
+text = "Efter<br>användning"
+
+[[kolumner]]
+text = "Före<br>säsongen"
+
+[[rader]]
+text = "<b>Borste</b> – ta bort lindat snöre, ståltråd och skräp; kontrollera slitaget"
+kryss = ["x", "x", ""]
+
+[[rader]]
+text = "<b>Hydraulslangar och kopplingar</b> – inga läckor eller skador; rengör kopplingarna"
+kryss = ["x", "x", ""]
+
+[[rader]]
+text = "<b>Svängning</b> – vrid till rätt vinkel och kontrollera att den låses"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Flytläge</b> – ramen rör sig fritt i lederna"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Rengöring</b> – borsta eller spola bort smuts och salt"
+kryss = ["", "x", ""]
+
+[[rader]]
+text = "<b>Skruvar och muttrar</b> – efterdra; kåpan hel"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Smörjpunkter</b> – smörj punkt 1–3 med fettspruta"
+kryss = ["vb", "", "x"]
+
+[smorjpunkter]
+bild = "bilder/aggregat-norcar-sopvals.svg"
+alt = "Ritning av sopvalsen sedd ovanifrån med föreslagna smörjpunkter"
+text = "Sänk sopvalsen till marken och stäng av minilastaren före smörjning."
+punkter = [
+  "Vridpunkt för svängningen",
+  "Flytlägets leder, vänster och höger",
+  "Borstvalsens lager på sidan mot hydraulmotorn",
+]

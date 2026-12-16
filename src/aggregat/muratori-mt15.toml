@@ -1,0 +1,79 @@
+# Aggregat till minilastaren. Visas som en egen sida sist i maskinens schema.
+# Källa: Muratori reservdelskatalog MT 15, utgåva 09/2019 (TAV 1.0–7.0). Ingen bruksanvisning finns.
+# Smörjpunkterna 1, 2 och 4 och växellådans pluggar finns i katalogen (TAV 2.0 pos. 30, TAV 7.0 pos. 11, TAV 4.0 pos. 25–26).
+maskin = "norcar-a7236"
+ordning = 1
+rubrik = "Muratori slaghack MT15"
+namn = "Muratori MT 15-130"
+modell = "Muratori MT 15, arbetsbredd 130"
+notis = "<strong>Källa:</strong> Muratoris reservdelskatalog för MT 15 (09/2019). Punkt 1, 2 och 4–6 finns där. Ingen manual från tillverkaren finns. Checklistan är allmän och smörjpunkterna är ett förslag: kontrollera på aggregatet var nipplarna sitter. Fråga återförsäljaren om fett och intervall. <em>v.b.</em> = vid behov."
+
+[[tekniska_data]]
+rubrik = "Modell"
+text = "MT 15-130<br>rotor 130"
+
+[[tekniska_data]]
+rubrik = "Kilremmar"
+text = "2 st<br>A 43"
+
+[[tekniska_data]]
+rubrik = "Rotorlager"
+text = "2 st<br>1306"
+
+[[tekniska_data]]
+rubrik = "Drivaxelns lager"
+text = "Lagerbock<br>UCP 205"
+
+[[tekniska_data]]
+rubrik = "Växellådsolja"
+text = "Sort och mängd<br>saknas i katalogen"
+
+[[kolumner]]
+text = "Före<br>användning"
+
+[[kolumner]]
+text = "Efter<br>användning"
+
+[[kolumner]]
+text = "Före<br>säsongen"
+
+[[rader]]
+text = "<b>Slagor och knivbultar</b> – alla sitter kvar, är hela och rör sig fritt"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Skydd och remkåpa</b> – hela och fastskruvade"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Hydraulslangar och kopplingar</b> – inga läckor eller skador; rengör kopplingarna"
+kryss = ["x", "x", ""]
+
+[[rader]]
+text = "<b>Rotor och bakre vals</b> – ta bort gräs och lindat skräp; valsen snurrar fritt"
+kryss = ["", "x", ""]
+
+[[rader]]
+text = "<b>Vinkelväxel</b> – kontrollera oljenivån, inga läckor (punkt 5 och 6)"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Kilremmar och skruvar</b> – kontrollera remmarnas spänning och slitage; efterdra skruvar"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Smörjpunkter</b> – smörj punkt 1–4 med fettspruta"
+kryss = ["vb", "", "x"]
+
+[smorjpunkter]
+bild = "bilder/aggregat-muratori-mt15.svg"
+alt = "Ritning av slaghacken sedd ovanifrån med smörjpunkterna numrerade"
+text = "Stäng av minilastaren och vänta tills rotorn har stannat helt."
+punkter = [
+  "Rotorlager vänster, smörjnippel",
+  "Rotorlager höger, smörjnippel",
+  "Drivaxelns lagerbock (UCP 205)",
+  "Kardanaxelns knutkors, 2 smörjnipplar (om kardanaxel används)",
+  "Vinkelväxel: påfyllnings- och luftplugg",
+  "Vinkelväxel: nivå- och tömningspluggar",
+]

@@ -121,7 +121,8 @@ def sheets(adress, m):
         return ('<header class="top"><svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima">'
                 f'<use href="#optima-logo"/></svg><span class="ctx">{sida} <b>//</b> {ctx}</span></header>')
 
-    sidor = 4 if m.get("smorjpunkter") else 3
+    aggregat = m.get("_aggregat", [])
+    sidor = 3 + (1 if m.get("smorjpunkter") else 0) + len(aggregat)
 
     def end(nr):
         return ('<div class="deco"><svg aria-hidden="true"><use href="#optima-sil" width="100%" height="100%"/></svg></div>'
@@ -177,13 +178,41 @@ def sheets(adress, m):
     s4 = ""
     if m.get("smorjpunkter"):
         sp = m["smorjpunkter"]
-        bild = base64.b64encode((SRC / sp["bild"]).read_bytes()).decode()
         punkter = "".join(f"<li>{t}</li>" for t in sp["punkter"])
         s4 = (f'\n<section class="sheet">{top("SMÖRJPUNKTER")}<h1>{rubrik}</h1>\n'
-              f'<p>{sp["text"]}</p>\n<div class="lube"><img src="data:image/png;base64,{bild}" alt="{sp["alt"]}"/>'
+              f'<p>{sp["text"]}</p>\n<div class="lube">{img(sp)}'
               f'<ol>{punkter}</ol></div>\n<p class="note">{sp["notis"]}</p>\n{end(4)}')
 
+    nr = 4 if m.get("smorjpunkter") else 3
+    for a in aggregat:
+        nr += 1
+        sp = a["smorjpunkter"]
+        tech_a = ('<div class="tech">' + "".join(f'<div><b>{t["rubrik"]}</b>{t["text"]}</div>'
+                                                 for t in a["tekniska_data"]) + "</div>\n")
+        ths_a = "".join(f'<th class="c" style="width:{k.get("bredd", "19mm")}">{k["text"]}</th>' for k in a["kolumner"])
+        for rad in a["rader"]:
+            if len(rad["kryss"]) != len(a["kolumner"]):
+                raise SystemExit(f"{a['namn']}: raden '{rad['text'][:40]}' har fel antal kryss")
+        trs_a = "".join("<tr><td>" + rad["text"] + "</td>"
+                        + "".join(f'<td class="c">{MARK.get(k, k)}</td>' for k in rad["kryss"]) + "</tr>"
+                        for rad in a["rader"])
+        punkter = "".join(f"<li>{t}</li>" for t in sp["punkter"])
+        s4 += (f'\n<section class="sheet">{top("AGGREGAT")}<h1>{a["rubrik"]}</h1>\n'
+               f'<p><strong>Aggregat:</strong> {a["modell"]} &nbsp; <strong>Till:</strong> {modell or namn}</p>\n'
+               f'{tech_a}<h2><span class="n">01</span> Kontroller</h2>\n'
+               f'<table class="svc"><thead><tr><th>Åtgärd</th>{ths_a}</tr></thead><tbody>{trs_a}</tbody></table>\n'
+               f'<h2><span class="n">02</span> Smörjpunkter</h2>\n<p>{sp["text"]}</p>\n'
+               f'<div class="lube sm">{img(sp)}<ol>{punkter}</ol></div>\n'
+               f'<p class="note">{a["notis"]}</p>\n{end(nr)}')
+
     return s1 + "\n" + s2 + "\n" + s3 + s4
+
+
+def img(sp):
+    """Bilden som data-URI, så att HTML-filen förblir fristående. PNG eller SVG."""
+    f = SRC / sp["bild"]
+    typ = "image/svg+xml" if f.suffix == ".svg" else "image/png"
+    return f'<img src="data:{typ};base64,{base64.b64encode(f.read_bytes()).decode()}" alt="{sp["alt"]}"/>'
 
 
 def build():
@@ -212,13 +241,22 @@ def build():
 
     template = (SRC / "maskin.html").read_text(encoding="utf-8")
     rubriker, datafiler = {}, {}
+    aggregat = {}
+    for f in sorted((SRC / "aggregat").glob("*.toml")):
+        a = tomllib.loads(f.read_text(encoding="utf-8"))
+        aggregat.setdefault(a["maskin"], []).append(a)
+    for lst in aggregat.values():
+        lst.sort(key=lambda a: a["ordning"])
     for f in sorted((SRC / "maskiner").glob("*.toml")):
         data = tomllib.loads(f.read_text(encoding="utf-8"))
         if data["rubrik"].lower() in rubriker:
             raise SystemExit(f"{f.name}: rubriken '{data['rubrik']}' finns redan i {rubriker[data['rubrik'].lower()]}")
         rubriker[data["rubrik"].lower()] = f.name
+        data["_aggregat"] = aggregat.pop(f.stem, [])
         pages[f.stem + ".html"] = machine(template, adress, data)
         datafiler[f.stem + ".html"] = data
+    for maskin in aggregat:
+        raise SystemExit(f"src/aggregat: maskinen '{maskin}' finns inte i src/maskiner/")
 
     if s.get("utskrift"):
         filer = []
@@ -276,8 +314,7 @@ def print_check(site, pages):
                            capture_output=True, timeout=120)
             info = subprocess.run([tools["pdfinfo"], str(pdf)], capture_output=True, text=True).stdout
             n = int(re.search(r"Pages:\s+(\d+)", info).group(1)) if "Pages:" in info else 0
-            data = tomllib.loads((SRC / "maskiner" / (name[:-5] + ".toml")).read_text(encoding="utf-8"))
-            want = 4 if data.get("smorjpunkter") else 3
+            want = pages[name].count('<section class="sheet')
             if n != want:
                 errors.append(f"{name}: utskriften blev {n} sidor, ska vara {want}")
             for p in range(1, n + 1):

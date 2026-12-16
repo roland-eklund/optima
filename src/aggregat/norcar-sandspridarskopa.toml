@@ -1,0 +1,74 @@
+# Aggregat till minilastaren. Källa: norcar.com, Sandspridarskopa (120 cm), nr 8000508 (läst 2026-12-16). Ingen manual.
+# Vikten på produktsidan är skriven "233 cm" (troligen kg) och är utelämnad.
+maskin = "norcar-a7236"
+ordning = 3
+rubrik = "Norcar sandspridarskopa"
+namn = "Sandspridarskopa 120 cm"
+modell = "Norcar sandspridarskopa 120 cm, nr 8000508"
+notis = "<strong>Källa:</strong> Norcars produktsida för Sandspridarskopa 120 cm (nr 8000508). Ingen manual från tillverkaren finns. Checklistan är allmän och smörjpunkterna är ett förslag: kontrollera på aggregatet var nipplarna sitter. Fråga återförsäljaren om fett och intervall. <em>v.b.</em> = vid behov."
+
+[[tekniska_data]]
+rubrik = "Nummer"
+text = "8000508"
+
+[[tekniska_data]]
+rubrik = "Spridning"
+text = "1200 mm<br>bredd 132 cm"
+
+[[tekniska_data]]
+rubrik = "Volym"
+text = "280 l"
+
+[[tekniska_data]]
+rubrik = "Material"
+text = "Salt, sand, grus<br>högst 9 mm"
+
+[[tekniska_data]]
+rubrik = "Drivning"
+text = "Lastarens hydraulik<br>blandarvals"
+
+[[kolumner]]
+text = "Före<br>användning"
+
+[[kolumner]]
+text = "Efter<br>användning"
+
+[[kolumner]]
+text = "Före<br>säsongen"
+
+[[rader]]
+text = "<b>Material</b> – bara salt, sand eller grus, högst 9 mm; inga stenar eller klumpar"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Blandarvals</b> – snurrar fritt; öppningen är ren"
+kryss = ["x", "", ""]
+
+[[rader]]
+text = "<b>Hydraulslangar och kopplingar</b> – inga läckor eller skador; rengör kopplingarna"
+kryss = ["x", "x", ""]
+
+[[rader]]
+text = "<b>Töm och tvätta</b> skopan och valsen; salt fräter"
+kryss = ["", "x", ""]
+
+[[rader]]
+text = "<b>Stödben</b> – hela; ställ skopan på stödbenen vid förvaring"
+kryss = ["", "x", ""]
+
+[[rader]]
+text = "<b>Rost och lack</b> – laga lackskador; efterdra skruvar"
+kryss = ["", "", "x"]
+
+[[rader]]
+text = "<b>Smörjpunkter</b> – smörj punkt 1–2"
+kryss = ["vb", "", "x"]
+
+[smorjpunkter]
+bild = "bilder/aggregat-norcar-sandspridarskopa.svg"
+alt = "Ritning av sandspridarskopan från sidan med föreslagna smörjpunkter"
+text = "Töm och tvätta skopan och stäng av minilastaren före smörjning."
+punkter = [
+  "Blandarvalsens lager, vänster och höger",
+  "Stödbenens leder",
+]

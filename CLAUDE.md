@@ -15,7 +15,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `husqvarna-325ilk.html`: Husqvarna 325iLK + TAB850 batteritrimmer (36 V). Bygger på bruksanvisning 785-012, 24.11.2026.
 - `stihl-ms201.html`: STIHL MS 201 C-M motorsåg (tvåtakt). Bygger på bruksanvisning 0458-598-9121-C. Ersatte det generella motorsågsschemat `motorsag.html` 2026-12-16 (användarens beslut).
 - `husqvarna-343fr.html`: Husqvarna 343FR röjsåg (tvåtakt, ljuddämpare utan katalysator). Bygger på bruksanvisning 2010-04 som gäller sju modeller; användaren valde 343FR. Har ett eget kort Röjsåg bredvid kortet Röjsåg STIHL FS 91 (användarens val: två röjsågskort).
-- `norcar-a7236.html`: Norcar a7236 minilastare (Kubota V1505, diesel, 26,5 kW). Bygger på bruksanvisning 8000461, utgåva 06/2017, finska originalet, som gäller både a7236 och a7545. Modellen a7236 bekräftad av användaren 2026-12-16; sidan hette tidigare norcar-a7236.html. Komfortkabinen (tillval) är utelämnad. Serviceschemat är kontrollerat mot sidan som bild (2026-12-16). Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används. Sida 4 visar smörjpunkterna med bild 6 ur manualen (`src/bilder/norcar-a7236-smorjpunkter.png`, användarens önskemål 2026-12-16).
+- `norcar-a7236.html`: Norcar a7236 minilastare (Kubota V1505, diesel, 26,5 kW). Bygger på bruksanvisning 8000461, utgåva 06/2017, finska originalet, som gäller både a7236 och a7545. Modellen a7236 bekräftad av användaren 2026-12-16; sidan hette tidigare norcar-a7236.html. Komfortkabinen (tillval) är utelämnad. Serviceschemat är kontrollerat mot sidan som bild (2026-12-16). Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används. Sida 4 visar smörjpunkterna med bild 6 ur manualen (`src/bilder/norcar-a7236-smorjpunkter.png`, användarens önskemål 2026-12-16). Sida 5–8 är aggregaten: Muratori slaghack MT15, Norcar sopvals 1200, sandspridarskopa och snöblad 140 (se Aggregat).
 - `stiga-park220.html`: Stiga Park 220 sittgräsklippare (Type V 302 S, B&S 3130 AVS). Bygger på bruksanvisning 171501260/6, 11/2019, som gäller Park 120 och Park 220; användaren angav Park 220. Bekräfta Type mot typskylten.
 - `honda-gcv145.html`: manuell gräsklippare med Honda GCV145-motor. Bygger på motorns instruktionsbok 3FZ9M600 (finska), som gäller GCV145/170/200 och bara motorn. Klipparens egen bruksanvisning saknas. Rubrik "Honda GCV145 gräsklippare".
 - `honda-hrb475c.html`: Honda HRB 475C manuell gräsklippare (GCV 135). Skolan har två manuella gräsklippare, därför två kort. Bygger på Brandts finsk-svenska bruks- och serviceanvisning för HRB 475C/476C (skannad, utan nummer). Schemat gäller både SDE (självgående) och PDE; gnistdämparen (tillval) är utelämnad.
@@ -51,6 +51,15 @@ Användaren lägger in en bruksanvisning (PDF) i chatten, ibland med modellnamn.
 
 - **Flera modeller i samma manual** och användaren har inte sagt vilken: fråga vilken modell innan schemat görs.
 - **Ersätta en befintlig maskin** med en annan modell: fråga först.
+
+## Aggregat (redskap till en maskin)
+
+Användarens beslut 2026-12-16: aggregatens scheman läggs sist i maskinens schema, en A4-sida per aggregat, med bild på smörjpunkterna. Gör så här varje gång ett aggregat läggs till:
+
+1. Skapa `src/aggregat/<tillverkare-namn>.toml` med `maskin`, `ordning`, unik `rubrik`, tekniska data, kontroller och `[smorjpunkter]` (se `README.md`, Datafil för ett aggregat). Utgå från `norcar-snoblad.toml`.
+2. Finns en manual: ta intervall, smörjpunkter och värden därifrån som för maskiner, och använd manualens bild om den finns.
+3. Finns ingen manual (användaren har gett lov att söka på nätet och använda produktbladet): skriv en allmän checklista med kolumnerna Före användning, Efter användning och Före säsongen, utan timintervall. Rita en egen SVG i `src/bilder/aggregat-<namn>.svg` i samma stil som de befintliga (grått streck, gröna numrerade punkter, orange för olja). Skriv i notisen att det saknas manual, att smörjpunkterna är ett förslag och att fett och intervall ska fås från återförsäljaren. Hitta aldrig på intervall, fett- eller oljesorter.
+4. Tillval (till exempel kantvingar) utelämnas. Kör `python3 build.py --print`; den räknar med aggregatsidorna. Är sidan för full: korta rader eller slå ihop rader med samma kryss.
 
 ## Behörighet
 
