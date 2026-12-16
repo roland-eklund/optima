@@ -1,8 +1,9 @@
 # Serviceschema. Kör python3 build.py efter ändring.
 # Källa: Norcar bruksanvisning a7236/a7545, 8000461, utgåva 06/2017 (finska): serviceschema s. 12, skötsel s. 14–18, tekniska data s. 29.
+# Modell a7236 (Kubota V1505 utan turbo, 26,5 kW), bekräftad av användaren 2026-12-16.
 rubrik = "Norcar minilastare"
-namn = "Norcar a7545"
-modell = "Norcar a7545"
+namn = "Norcar a7236"
+modell = "Norcar a7236"
 sakerhet = "Stäng av med huvudströmbrytaren och låt maskinen svalna före service. Ta bort redskapet och stötta lyftbommen med servicestödet. Använd handskar och skyddsglasögon. Maskinen innehåller brandfarliga vätskor."
 intervall = "<strong>Intervall:</strong> Första service inom 50 timmar, sedan var 200:e timme eller var 12:e månad. <em>v.b.</em> = vid behov. Ventilspel och hydraultryck görs av Norcar-serviceverkstad, se sida 2. Tillverkarens bruksanvisning har företräde."
 egen_service = [
@@ -26,7 +27,7 @@ dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Re
 
 [[tekniska_data]]
 rubrik = "Motor"
-text = "Kubota V1505T, diesel<br>1498 cm³, 33 kW"
+text = "Kubota V1505, diesel<br>1498 cm³, 26,5 kW"
 
 [[tekniska_data]]
 rubrik = "Motorolja"
@@ -122,7 +123,7 @@ kryss = ["", "", "x", "x"]
 
 # Sida 4. Bilden är kuva 6, voitelukohteet, s. 14 i bruksanvisningen 8000461 06/2017.
 [smorjpunkter]
-bild = "bilder/norcar-a7545-smorjpunkter.png"
+bild = "bilder/norcar-a7236-smorjpunkter.png"
 alt = "Ritning av minilastaren med de 19 smörjpunkterna numrerade"
 text = "Smörj alla punkter med fettspruta och kalciumbaserat smörjfett. Stäng av med huvudströmbrytaren först. Stötta lyftbommen med servicestödet när du smörjer lyftbommen."
 punkter = [

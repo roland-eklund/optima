@@ -173,9 +173,9 @@ namn = "Fastighet och terräng"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Minilastare"
-underrad = "Norcar a7545"
+underrad = "Norcar a7236"
 text = "Vad du kontrollerar varje dag och varje vecka. Service efter 50 och 200 timmar."
-fil = "norcar-a7545.html"
+fil = "norcar-a7236.html"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Motorsåg"

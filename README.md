@@ -22,7 +22,7 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `husqvarna-325ilk.html` | Husqvarna 325iLK + TAB850 (batteritrimmer). Byggd |
 | `stihl-ms201.html` | STIHL MS 201 C-M (motorsåg, tvåtakt). Byggd |
 | `husqvarna-343fr.html` | Husqvarna 343FR (röjsåg, tvåtakt). Byggd |
-| `norcar-a7545.html` | Norcar a7545 (minilastare, diesel). Byggd |
+| `norcar-a7236.html` | Norcar a7236 (minilastare, diesel). Byggd |
 | `stiga-park220.html` | Stiga Park 220 (sittgräsklippare, B&S-motor). Byggd |
 | `honda-gcv145.html` | Gräsklippare med Honda GCV145-motor (fyrtakt). Byggd |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
@@ -52,8 +52,8 @@ Korten numreras automatiskt i den ordning de står i `site.toml`. Ett kort utan 
 
 ```toml
 rubrik = "Norcar minilastare"    # stor rubrik på alla tre sidorna: märke + maskintyp, unik och kort (högst cirka 26 tecken)
-namn = "Norcar a7545"            # sidhuvud och <title>
-modell = "Norcar a7545"          # fältet "Märke och modell"; tomt = skrivlinje
+namn = "Norcar a7236"            # sidhuvud och <title>
+modell = "Norcar a7236"          # fältet "Märke och modell"; tomt = skrivlinje
 sakerhet = "Stäng av ..."        # stycket under 02 Säkerhet
 intervall = "<strong>Intervall:</strong> ..."   # orange ruta på sida 1
 egen_service = ["...", "..."]    # sida 2, tabell 01
@@ -65,7 +65,7 @@ dagbok_text = "Spara servicedagboken ..."
 
 [[tekniska_data]]                # högst fem; utelämna för generella scheman
 rubrik = "Motor"
-text = "Kubota V1505T, diesel<br>1498 cm³, 33 kW"
+text = "Kubota V1505, diesel<br>1498 cm³, 26,5 kW"
 
 [[kolumner]]                     # intervallkolumnerna på sida 1
 text = "Dagligen"
@@ -76,7 +76,7 @@ text = "<b>Motorolja</b> – kontrollera nivån"
 kryss = ["x", "", "", ""]        # en per kolumn: "x" = åtgärd, "vb" = vid behov, "" = tom
 
 [smorjpunkter]                   # valfri: ger en sida 4 med bild på smörjpunkterna
-bild = "bilder/norcar-a7545-smorjpunkter.png"   # under src/, bäddas in i HTML-filen
+bild = "bilder/norcar-a7236-smorjpunkter.png"   # under src/, bäddas in i HTML-filen
 alt = "Ritning av ..."
 text = "Smörj alla punkter ..."
 punkter = ["...", "..."]         # numrerad lista, samma nummer som i bilden
@@ -234,4 +234,4 @@ När ett schema blir klart fyller du i kortet på samma plats. En ny maskintyp l
 ## Underhåll av dokumentet
 
 - Skriv "Uppdaterad: <datum>" i commit-meddelandet när ett schema ändras, så syns det vilken manualversion det bygger på.
-- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A. Norcar a7545 bygger på bruksanvisning 8000461, utgåva 06/2017 (finska). Husqvarna 125B bygger på bruksanvisning 214-015, 10.06.2026. Husqvarna 325iLK bygger på 785-012, 24.11.2026. STIHL MS 201 C-M bygger på 0458-598-9121-C. Husqvarna 343FR bygger på bruksanvisningen 2010-04.
+- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A. Norcar a7236 bygger på bruksanvisning 8000461, utgåva 06/2017 (finska). Husqvarna 125B bygger på bruksanvisning 214-015, 10.06.2026. Husqvarna 325iLK bygger på 785-012, 24.11.2026. STIHL MS 201 C-M bygger på 0458-598-9121-C. Husqvarna 343FR bygger på bruksanvisningen 2010-04.
