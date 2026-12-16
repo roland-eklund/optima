@@ -136,6 +136,12 @@ underrad = "Husqvarna R 214TC"
 text = "Vad du kontrollerar före användning. Service efter 50 och 100 timmar."
 fil = "husqvarna-r214tc.html"
 
+[[servicescheman.grupper.kort]]
+rubrik = "Lövblås"
+underrad = "Husqvarna 125B"
+text = "Vad du kontrollerar varje dag, vecka och månad. Årsservice och servicedagbok."
+fil = "husqvarna-125b.html"
+
 [[servicescheman.grupper]]
 namn = "Fastighet och terräng"
 

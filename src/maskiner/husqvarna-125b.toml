@@ -1,0 +1,108 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Husqvarna bruksanvisning 125B/125BVX, 214-015, 10.06.2026 (svenska s. 323–333).
+# Underhållsschema s. 330, tekniska data s. 331. Poster för 125BVX (uppsamlingspåse, sugrör) är utelämnade.
+namn = "Husqvarna 125B"
+modell = "Husqvarna 125B"
+sakerhet = "Läs säkerhetskapitlet innan du rengör, reparerar eller utför underhåll. Koppla loss tändstiftet före underhåll, men inte när du justerar förgasaren. Bränsle är mycket brandfarligt. Se till att det finns god ventilation."
+intervall = "<strong>Intervall:</strong> Intervallen gäller daglig användning. Används blåsaren inte varje dag blir intervallen annorlunda. Ljuddämparen repareras eller byts efter 125 timmar av godkänt servicecenter, se sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt tändstift (Champion RCJ-6Y, elektrodavstånd 0,6 mm)",
+  "Byt luftfilter",
+  "Byt bränslefiltret i bränsletanken; undersök bränsleslangen",
+  "Rengör kylsystemet och förgasarens utvändiga ytor",
+  "Undersök gnistfångarnätet, kablar och anslutningar",
+  "Kontrollera tomgångsvarvtalet; justera med skruven T vid behov",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (godkänt Husqvarna-servicecenter)"
+verkstad = [
+  "Ljuddämpare – reparera eller byt efter 125 timmar",
+  "Underhåll och reparationer som inte beskrivs i bruksanvisningen",
+]
+notis_sida2 = "<strong>Motorolja:</strong> 125B har tvåtaktsmotor. Motorn smörjs av tvåtaktsoljan i bränslet (50:1, 2 %), så det finns inget separat motoroljebyte eller oljefilter."
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Tvåtakt, 28 cm³<br>0,8 kW"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Blyfri, minst 90 RON, högst E10<br>Tank 0,5 l"
+
+[[tekniska_data]]
+rubrik = "Tvåtaktsolja"
+text = "Luftkyld, hög kvalitet<br>50:1 (2 %)"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "Champion RCJ-6Y<br>Avstånd 0,6 mm"
+
+[[tekniska_data]]
+rubrik = "Tomgång"
+text = "2 800–3 200 varv/min"
+
+[[kolumner]]
+text = "Dagligen"
+
+[[kolumner]]
+text = "Varje<br>vecka"
+
+[[kolumner]]
+text = "Varje<br>månad"
+
+[[kolumner]]
+text = "Årligen"
+
+[[rader]]
+text = "<b>Reglage och stoppkontakt</b> – kontrollera funktionen; byt skadade delar"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Tomgångsvarvtal</b> – undersök"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Utvändiga ytor och hölje</b> – rengör; dra åt muttrar och skruvar; leta sprickor"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Inloppsskydd</b> – kontrollera att det kan låsas i stängt läge"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör dagligen och varje vecka; byt varje månad"
+kryss = ["x", "x", "x", ""]
+
+[[rader]]
+text = "<b>Fläkthjul</b> – kontrollera att det är rent; rengör bladen"
+kryss = ["x", "x", "x", ""]
+
+[[rader]]
+text = "<b>Startanordning och startsnöre</b> – undersök; rensa luftintaget"
+kryss = ["", "x", "x", ""]
+
+[[rader]]
+text = "<b>Tändstift</b> – rengör, kontrollera avstånd (vecka); byt (månad); undersök (år)"
+kryss = ["", "x", "x", "x"]
+
+[[rader]]
+text = "<b>Gnistskydd</b> – rengör med stålborste; undersök gnistfångarnätet (år)"
+kryss = ["", "x", "", "x"]
+
+[[rader]]
+text = "<b>Förgasare</b> – rengör förgasaren och området runt omkring"
+kryss = ["", "x", "x", "x"]
+
+[[rader]]
+text = "<b>Bränsletank och bränslefilter</b> – rengör, undersök; byt filtret (år)"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Bränsleledningar, kablar och anslutningar</b> – undersök skador"
+kryss = ["", "", "x", "x"]
+
+[[rader]]
+text = "<b>Kylsystem</b> – rengör med en borste"
+kryss = ["", "", "", "x"]
