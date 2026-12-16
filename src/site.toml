@@ -119,10 +119,15 @@ fil = "stihl-fs91.html"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Manuell gräsklippare"
+underrad = "Honda GCV145"
+text = "Skötsel av motorn före arbetet och under säsongen. Årsservice och servicedagbok."
+fil = "honda-gcv145.html"
 
 [[servicescheman.grupper.kort]]
-rubrik = "Gräsklippare Stiga"
-text = "Modell och bruksanvisning tas fram senare."
+rubrik = "Sittgräsklippare"
+underrad = "Stiga Park 220"
+text = "Vad du kontrollerar före och efter arbetet. Årsservice och servicedagbok."
+fil = "stiga-park220.html"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Röjsåg"

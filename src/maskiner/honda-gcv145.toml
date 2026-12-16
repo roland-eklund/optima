@@ -1,0 +1,109 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Honda GCV145/GCV170/GCV200 instruktionsbok 3FZ9M600 (finska, 2018), översatt. Användaren valde GCV145.
+# Huoltoaikataulu (s. 3) kontrollerad mot sidan som bild 2026-12-16. Manualen gäller bara motorn, inte klipparens chassi.
+rubrik = "Honda gräsklippare"
+namn = "Honda GCV145"
+modell = "Gräsklippare med Honda GCV145"
+sakerhet = "Stäng av motorn och dra av tändkabelskon före underhåll. Låt motor och ljuddämpare svalna. Kör aldrig motorn inomhus (avgaser). Rengör inte delar med bensin. Vid tippning: förgasaren och luftfiltret ska peka uppåt."
+intervall = "<strong>Intervall:</strong> h = drifttimmar. Gör åtgärden när timmarna eller tiden kommer först. Vid hög belastning eller hög temperatur: byt motorolja var 25:e h. Rengör luftfiltret oftare i damm. Schemat gäller motorn. Kniv, hjul och kåpa: se klipparens egen bruksanvisning. Åtgärder för serviceverkstad finns på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt motorolja (0,40 l SAE 10W-30) när motorn är varm; töm genom påfyllningshålet",
+  "Rengör luftfiltret: knacka eller blås inifrån och ut (högst 2 bar), borsta inte; byt om det är skadat",
+  "Kontrollera tändstiftet (NGK BPR5ES, 0,7–0,8 mm); dra åt med 20 Nm",
+  "Kontrollera svänghjulsbromsens spel (om motorn har den)",
+  "Rengör motorns utsida när den är kall; spola inte vatten mot luftfilter eller ljuddämpare",
+  "Före förvaring: töm bränsletank och förgasare, förvara motorn vågrätt och torrt",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (auktoriserad Honda-verkstad)"
+verkstad = [
+  "Gnistskydd – rengör (varje år eller 100 h, vissa typer)",
+  "Tomgångsvarvtal – kontrollera (varje år eller 100 h)",
+  "Bränsletank och bränslefilter – rengör (varje år eller 100 h)",
+  "Ventilspel – kontrollera och justera (var 150:e h)",
+  "Förbränningskammare – rengör (var 250:e h)",
+  "Bränsleslang – kontrollera, byt vid behov (vartannat år)",
+  "Svänghjulsbroms – om spelet i spaken är under 2 mm",
+]
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje service och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Honda GCV145, fyrtakt<br>145 cm³, 3,1 kW"
+
+[[tekniska_data]]
+rubrik = "Motorolja"
+text = "0,40 l, SAE 10W-30<br>API SE eller högre"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "NGK BPR5ES<br>Avstånd 0,7–0,8 mm"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Blyfri, minst 91 RON, högst E10<br>Tank 0,91 l"
+
+[[kolumner]]
+text = "Före<br>användning"
+bredd = "15mm"
+
+[[kolumner]]
+text = "Första<br>mån. / 5&nbsp;h"
+bredd = "15mm"
+
+[[kolumner]]
+text = "Var 3:e<br>mån. / 25&nbsp;h"
+bredd = "15mm"
+
+[[kolumner]]
+text = "Var 6:e<br>mån. / 50&nbsp;h"
+bredd = "15mm"
+
+[[kolumner]]
+text = "Varje år<br>/ 100&nbsp;h"
+bredd = "15mm"
+
+[[kolumner]]
+text = "Vart 2:a<br>år / 250&nbsp;h"
+bredd = "15mm"
+
+[[rader]]
+text = "<b>Läckage</b> – leta efter olja och bensin runt och under motorn"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån; fyll på till övre märket"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Motorolja</b> – byt (0,40 l)"
+kryss = ["", "x", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Bränsle</b> – kontrollera nivån; fyll inte över tankhalsen"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – kontrollera"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör"
+kryss = ["", "", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – byt"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Svänghjulsbroms</b> (vissa typer) – kontrollera spelet, minst 2 mm"
+kryss = ["", "", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Tändstift</b> – kontrollera och justera avståndet"
+kryss = ["", "", "", "", "x", ""]
+
+[[rader]]
+text = "<b>Tändstift</b> – byt (NGK BPR5ES)"
+kryss = ["", "", "", "", "", "x"]
