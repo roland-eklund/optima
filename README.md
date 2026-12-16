@@ -22,6 +22,8 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `stihl-ms201.html` | STIHL MS 201 C-M (motorsåg, tvåtakt). Byggd |
 | `husqvarna-343fr.html` | Husqvarna 343FR (röjsåg, tvåtakt). Byggd |
 | `norcar-a7545.html` | Norcar a7545 (minilastare, diesel). Byggd |
+| `stiga-park220.html` | Stiga Park 220 (sittgräsklippare, B&S-motor). Byggd |
+| `honda-gcv145.html` | Gräsklippare med Honda GCV145-motor (fyrtakt). Byggd |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
 | `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
@@ -48,7 +50,8 @@ Korten numreras automatiskt i den ordning de står i `site.toml`. Ett kort utan 
 ### Datafil för en maskin
 
 ```toml
-namn = "Norcar a7545"            # rubrik, sidhuvud och <title>
+rubrik = "Norcar minilastare"    # stor rubrik på alla tre sidorna: märke + maskintyp, unik och kort (högst cirka 26 tecken)
+namn = "Norcar a7545"            # sidhuvud och <title>
 modell = "Norcar a7545"          # fältet "Märke och modell"; tomt = skrivlinje
 sakerhet = "Stäng av ..."        # stycket under 02 Säkerhet
 intervall = "<strong>Intervall:</strong> ..."   # orange ruta på sida 1
@@ -90,7 +93,7 @@ Enkla fält måste stå före den första `[[...]]`-tabellen, annars hamnar de i
 
 ## Ersätta en maskin eller manual
 
-Skriv över datafilen med samma filnamn, så fortsätter länkarna att fungera. Byt `namn` och `modell` och kortet i `src/site.toml`, kör sedan `python3 build.py --print`. Ta bort en maskin genom att radera datafilen, den byggda HTML-filen och kortets `fil`.
+Skriv över datafilen med samma filnamn, så fortsätter länkarna att fungera. Byt `rubrik`, `namn` och `modell` och kortet i `src/site.toml`, kör sedan `python3 build.py --print`. Ta bort en maskin genom att radera datafilen, den byggda HTML-filen och kortets `fil`.
 
 ## Innehållsregler
 
@@ -111,9 +114,9 @@ Dessa regler gäller varje ny maskin och gör att schemana blir jämförbara.
 
 | Sida | Innehåll |
 |---|---|
-| 1 | Rubrik, fält (märke/modell, serienummer, maskinnummer, ansvarig), ruta med tekniska data, tabell "01 Regelbundet underhåll", "02 Säkerhet" med intervallruta |
-| 2 | "Årsservice – checklista": fält för datum, drifttimmar och utförd av, tabell "01 Egen service", tabell "02 Utförs av återförsäljare/serviceverkstad", ruta för olja eller smörjning, utbytta delar, maskinens skick, signatur och nästa service |
-| 3 | "Servicedagbok – Årsservice": tabell med fem kolumner (datum/år, drifttimmar, utförd service och utbytta delar, anmärkningar/nästa service, signatur) och övriga anteckningar |
+| 1 | Sidhuvud "SERVICESCHEMA // modell", rubrik (`rubrik`), fält (märke/modell, serienummer, maskinnummer, ansvarig), ruta med tekniska data, tabell "01 Regelbundet underhåll", "02 Säkerhet" med intervallruta |
+| 2 | Sidhuvud "ÅRSSERVICE – CHECKLISTA // modell", rubrik, fält för datum, drifttimmar och utförd av, tabell "01 Egen service", tabell "02 Utförs av återförsäljare/serviceverkstad", ruta för olja eller smörjning, utbytta delar, maskinens skick, signatur och nästa service |
+| 3 | Sidhuvud "SERVICEDAGBOK // modell", rubrik, tabell med fem kolumner (datum/år, drifttimmar, utförd service och utbytta delar, anmärkningar/nästa service, signatur) och övriga anteckningar |
 
 **Kolumner i tabellen på sida 1** följer manualens intervall. Använd manualens egna indelning, till exempel:
 - Handhållna maskiner: före arbete/tankning, efter arbetet, vecka, månad, år, vid behov.

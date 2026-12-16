@@ -1,6 +1,7 @@
 # Serviceschema. Kör python3 build.py efter ändring.
 # Källa: Husqvarna bruksanvisning 325iLK+TAB850, 785-012, 24.11.2026 (svenska s. 598–620):
 # underhållsschema s. 614–615, tekniska data s. 617, batteri, laddare och trimmerlina s. 618.
+rubrik = "Husqvarna batteritrimmer"
 namn = "Husqvarna 325iLK"
 modell = "Husqvarna 325iLK + TAB850"
 sakerhet = "Läs säkerhetskapitlet innan du utför underhåll. Ta bort batteriet innan du utför underhåll. Rengör med torr trasa, använd inte vatten."

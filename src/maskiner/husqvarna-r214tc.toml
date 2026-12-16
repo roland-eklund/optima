@@ -1,4 +1,5 @@
 # Serviceschema. Kör python3 build.py efter ändring.
+rubrik = "Husqvarna sittgräsklippare"
 namn = "Husqvarna R 214TC"
 modell = "Husqvarna R 214TC"
 sakerhet = "Läs säkerhetskapitlet i bruksanvisningen före allt underhåll. Stäng av motorn och låt maskinen svalna. Använd inte högtryckstvätt."

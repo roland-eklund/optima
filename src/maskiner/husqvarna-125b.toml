@@ -1,6 +1,7 @@
 # Serviceschema. Kör python3 build.py efter ändring.
 # Källa: Husqvarna bruksanvisning 125B/125BVX, 214-015, 10.06.2026 (svenska s. 323–333).
 # Underhållsschema s. 330, tekniska data s. 331. Poster för 125BVX (uppsamlingspåse, sugrör) är utelämnade.
+rubrik = "Husqvarna lövblås"
 namn = "Husqvarna 125B"
 modell = "Husqvarna 125B"
 sakerhet = "Läs säkerhetskapitlet innan du rengör, reparerar eller utför underhåll. Koppla loss tändstiftet före underhåll, men inte när du justerar förgasaren. Bränsle är mycket brandfarligt. Se till att det finns god ventilation."

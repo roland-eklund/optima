@@ -16,14 +16,14 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `stihl-ms201.html`: STIHL MS 201 C-M motorsåg (tvåtakt). Bygger på bruksanvisning 0458-598-9121-C. Ersatte det generella motorsågsschemat `motorsag.html` 2026-12-16 (användarens beslut).
 - `husqvarna-343fr.html`: Husqvarna 343FR röjsåg (tvåtakt, ljuddämpare utan katalysator). Bygger på bruksanvisning 2010-04 som gäller sju modeller; användaren valde 343FR. Har ett eget kort Röjsåg bredvid kortet Röjsåg STIHL FS 91 (användarens val: två röjsågskort).
 - `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 8000461, utgåva 06/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat är kontrollerat mot sidan som bild (2026-12-16). Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används.
+- `stiga-park220.html`: Stiga Park 220 sittgräsklippare (Type V 302 S, B&S 3130 AVS). Bygger på bruksanvisning 171501260/6, 11/2019, som gäller Park 120 och Park 220; användaren angav Park 220. Bekräfta Type mot typskylten.
+- `honda-gcv145.html`: manuell gräsklippare med Honda GCV145-motor. Bygger på motorns instruktionsbok 3FZ9M600 (finska), som gäller GCV145/170/200 och bara motorn. Klipparens egen bruksanvisning saknas.
+- Varje maskinsida har en unik, lättläst rubrik (`rubrik` i datafilen, märke + maskintyp, till exempel "Stiga sittgräsklippare") på alla tre sidorna. Sidtypen står i sidhuvudet (SERVICESCHEMA, ÅRSSERVICE – CHECKLISTA, SERVICEDAGBOK). Två maskiner får inte ha samma rubrik.
 - Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp, siluett och CSS finns en gång i `src/maskin.html` och `src/layout.html` och bäddas in i varje byggd fil.
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
 
 Varje byggd maskinfil är en fristående HTML-fil med tre A4-sidor (CSS och sprite inbäddade), så att den kan öppnas och skrivas ut fristående.
 
-## Väntar på uppgifter
-
-- Gräsklippare Stiga (kort 03): modell och bruksanvisning tas fram senare. Fråga efter modellnamnet innan schemat görs.
 
 ## Arbetssätt: användaren lägger in en bruksanvisning, Claude gör resten
 

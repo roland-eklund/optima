@@ -2,6 +2,7 @@
 # Källa: STIHL MS 201 C-M bruksanvisning 0458-598-9121-C (svenska): skötsel och underhåll s. 31–32,
 # tekniska data s. 34, bränsle s. 16–17, kedjeolja s. 19. Manualens nio intervallkolumner är sammanslagna
 # till sex: före arbetet + efter varje tankning, och vid fel + vid skador + vid behov.
+rubrik = "STIHL motorsåg"
 namn = "STIHL MS 201 C-M"
 modell = "STIHL MS 201 C-M"
 sakerhet = "Stäng av motorn och låt den svalna före underhåll. Använd skyddshandskar vid arbete med sågkedjan. Använd aldrig spillolja som kedjeolja. Använd inte en defekt motorsåg."

@@ -2,6 +2,7 @@
 # Källa: Husqvarna bruksanvisning 343F, 345FX, 345FXT, 343FR, 343FRM, 343R, 345RX, 2010-04 (svenska s. 2–41):
 # underhållsschema s. 35, tekniska data för 343FR s. 38, bränsle s. 22. 343FR har ljuddämpare utan katalysator,
 # så posten om gnistfångarnät i katalysatorljuddämpare är utelämnad.
+rubrik = "Husqvarna röjsåg"
 namn = "Husqvarna 343FR"
 modell = "Husqvarna 343FR"
 sakerhet = "Använd aldrig en maskin med defekt säkerhetsutrustning. Klarar maskinen inte alla kontroller ska den lämnas till serviceverkstad för reparation. Använd skyddshandskar."

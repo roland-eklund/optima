@@ -1,5 +1,6 @@
 # Serviceschema. Kör python3 build.py efter ändring.
 # Källa: STIHL FS 91 bruksanvisning 0458-426-9101-A (svenska): skötsel och underhåll s. 33–35. Kontrollerad mot sidorna som bild 2026-12-16.
+rubrik = "STIHL trimmer och röjsåg"
 namn = "STIHL FS 91"
 modell = "STIHL FS 91"
 sakerhet = "Stäng av motorn, låt den svalna och dra av tändkabelskon före underhåll. Använd skyddshandskar vid arbete med skärverktyg. Använd inte en defekt maskin."

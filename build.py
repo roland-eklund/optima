@@ -96,10 +96,12 @@ def checklist(rubrik, rader):
 
 def machine(template, adress, m):
     """En maskinsida med tre A4-sidor: serviceschema, årsservice, servicedagbok."""
-    namn, modell = m["namn"], m.get("modell", "")
+    namn, modell, rubrik = m["namn"], m.get("modell", ""), m["rubrik"]
     ctx = m.get("ctx", namn.upper())
-    top = ('<header class="top"><svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima">'
-           f'<use href="#optima-logo"/></svg><span class="ctx">MASKINUNDERHÅLL <b>//</b> {ctx}</span></header>')
+
+    def top(sida):
+        return ('<header class="top"><svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima">'
+                f'<use href="#optima-logo"/></svg><span class="ctx">{sida} <b>//</b> {ctx}</span></header>')
 
     def end(nr):
         return ('<div class="deco"><svg aria-hidden="true"><use href="#optima-sil" width="100%" height="100%"/></svg></div>'
@@ -120,7 +122,7 @@ def machine(template, adress, m):
     trs = "".join("<tr><td>" + r["text"] + "</td>"
                   + "".join(f'<td class="c">{MARK.get(k, k)}</td>' for k in r["kryss"]) + "</tr>"
                   for r in m["rader"])
-    s1 = (f'<section class="sheet">{top}<h1>Serviceschema – {namn}</h1>\n'
+    s1 = (f'<section class="sheet">{top('SERVICESCHEMA')}<h1>{rubrik}</h1>\n'
           f'<p><strong>Märke och modell:</strong> {modell_p1} <strong>Serienummer:</strong> {blank}</p>\n'
           f'<p><strong>Maskinnummer:</strong> {blank} <strong>Ansvarig:</strong> {blank}</p>\n{tech}'
           '<h2><span class="n">01</span> Regelbundet underhåll</h2>\n'
@@ -136,7 +138,7 @@ def machine(template, adress, m):
         p2 = checklist("Serviceåtgärd", m["egen_service"])
     if m.get("notis_sida2"):
         p2 += f'\n<p class="note">{m["notis_sida2"]}</p>'
-    s2 = (f'<section class="sheet">{top}<h1>Årsservice – checklista</h1>\n'
+    s2 = (f'<section class="sheet">{top('ÅRSSERVICE – CHECKLISTA')}<h1>{rubrik}</h1>\n'
           f'<p><strong>Datum:</strong> {blank} <strong>Drifttimmar:</strong> {blank}</p>\n'
           '<p><strong>Utförd av:</strong> _________________________________________________</p>\n'
           f'{p2}\n<p><strong>Utbytta delar / material:</strong></p>{"<hr />" * m.get("linjer_utbytta", 1)}\n'
@@ -144,7 +146,7 @@ def machine(template, adress, m):
           f'<p><strong>Signatur:</strong> {blank} <strong>Nästa service:</strong> {blank}</p>\n{end(2)}')
 
     jrow = "<tr><td> <br><br><br></td><td></td><td></td><td></td><td></td></tr>"
-    s3 = (f'<section class="sheet journal">{top}<h1>Servicedagbok – Årsservice</h1>\n'
+    s3 = (f'<section class="sheet journal">{top('SERVICEDAGBOK')}<h1>{rubrik}</h1>\n'
           f'<p><strong>Maskinnummer:</strong> {blank} <strong>Märke/modell:</strong> {modell or blank}</p>\n'
           f'<p>{m["dagbok_text"]}</p>\n'
           '<table><colgroup>' + '<col style="width:20%"/>' * 5 + '</colgroup><thead><tr><th>Datum / år</th>'
@@ -154,7 +156,7 @@ def machine(template, adress, m):
 
     body = ('<div class="toolbar"><a class="back" href="servicescheman.html">&larr; Alla scheman</a>'
             '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + s1 + "\n" + s2 + "\n" + s3)
-    return template.replace("{{title}}", f"{namn} – serviceschema").replace("{{body}}", body)
+    return template.replace("{{title}}", f"{rubrik} – {namn}").replace("{{body}}", body)
 
 
 def build():
@@ -179,8 +181,12 @@ def build():
     pages[m["fil"]] = page(layout, adress, m, "\n".join(grouped(m)))
 
     template = (SRC / "maskin.html").read_text(encoding="utf-8")
+    rubriker = {}
     for f in sorted((SRC / "maskiner").glob("*.toml")):
         data = tomllib.loads(f.read_text(encoding="utf-8"))
+        if data["rubrik"].lower() in rubriker:
+            raise SystemExit(f"{f.name}: rubriken '{data['rubrik']}' finns redan i {rubriker[data['rubrik'].lower()]}")
+        rubriker[data["rubrik"].lower()] = f.name
         pages[f.stem + ".html"] = machine(template, adress, data)
     return site, pages
 
