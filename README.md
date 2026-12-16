@@ -220,4 +220,4 @@ När ett schema blir klart fyller du i kortet på samma plats. En ny maskintyp l
 ## Underhåll av dokumentet
 
 - Skriv "Uppdaterad: <datum>" i commit-meddelandet när ett schema ändras, så syns det vilken manualversion det bygger på.
-- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A. Norcar a7545 bygger på bruksanvisning 800046106/2017 (finska). Husqvarna 125B bygger på bruksanvisning 214-015, 10.06.2026.
+- Anteckna bruksanvisningens dokumentnummer eller utgåva i commit-meddelandet. Exempel: Husqvarna R 214TC bygger på bruksanvisning 1686-006, 13.10.2025. STIHL FS 91 bygger på 0458-426-9101-A. Norcar a7545 bygger på bruksanvisning 8000461, utgåva 06/2017 (finska). Husqvarna 125B bygger på bruksanvisning 214-015, 10.06.2026.

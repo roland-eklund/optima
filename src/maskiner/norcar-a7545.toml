@@ -1,4 +1,5 @@
 # Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Norcar bruksanvisning a7236/a7545, 8000461, utgåva 06/2017 (finska): serviceschema s. 12, skötsel s. 14–18, tekniska data s. 29.
 namn = "Norcar a7545"
 modell = "Norcar a7545"
 sakerhet = "Stäng av med huvudströmbrytaren och låt maskinen svalna före service. Ta bort redskapet och stötta lyftbommen med servicestödet. Använd handskar och skyddsglasögon. Maskinen innehåller brandfarliga vätskor."
