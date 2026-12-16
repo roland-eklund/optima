@@ -131,6 +131,12 @@ text = "Samma schema som trimmern. Maskinen används både som trimmer och röjs
 fil = "stihl-fs91.html"
 
 [[servicescheman.grupper.kort]]
+rubrik = "Röjsåg"
+underrad = "Husqvarna 343FR"
+text = "Vad du kontrollerar varje dag, vecka och månad. Årsservice och servicedagbok."
+fil = "husqvarna-343fr.html"
+
+[[servicescheman.grupper.kort]]
 rubrik = "Sittgräsklippare"
 underrad = "Husqvarna R 214TC"
 text = "Vad du kontrollerar före användning. Service efter 50 och 100 timmar."
