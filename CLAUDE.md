@@ -14,6 +14,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
 - `husqvarna-125b.html`: Husqvarna 125B lövblås (tvåtakt). Bygger på bruksanvisning 214-015, 10.06.2026, som gäller 125B och 125BVX; poster för 125BVX (uppsamlingspåse, sugrör) är utelämnade.
 - `husqvarna-325ilk.html`: Husqvarna 325iLK + TAB850 batteritrimmer (36 V). Bygger på bruksanvisning 785-012, 24.11.2026.
+- `stihl-ms201.html`: STIHL MS 201 C-M motorsåg (tvåtakt). Bygger på bruksanvisning 0458-598-9121-C. Kortet Motorsåg pekar fortfarande på det generella `motorsag.html`; användaren avgör om det ska bytas.
 - `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 8000461, utgåva 06/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat är kontrollerat mot sidan som bild (2026-12-16). Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används.
 - Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp, siluett och CSS finns en gång i `src/maskin.html` och `src/layout.html` och bäddas in i varje byggd fil.
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.

@@ -1,0 +1,118 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: STIHL MS 201 C-M bruksanvisning 0458-598-9121-C (svenska): skötsel och underhåll s. 31–32,
+# tekniska data s. 34, bränsle s. 16–17, kedjeolja s. 19. Manualens nio intervallkolumner är sammanslagna
+# till sex: före arbetet + efter varje tankning, och vid fel + vid skador + vid behov.
+namn = "STIHL MS 201 C-M"
+modell = "STIHL MS 201 C-M"
+sakerhet = "Stäng av motorn och låt den svalna före underhåll. Använd skyddshandskar vid arbete med sågkedjan. Använd aldrig spillolja som kedjeolja. Använd inte en defekt motorsåg."
+intervall = "<strong>Intervall:</strong> Uppgifterna gäller normala förhållanden. Vid damm, hartshaltigt trä eller långa arbetsdagar ska intervallen förkortas. Återförsäljarens åtgärder finns på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt sughuvudet i bränsletanken",
+  "Byt tändstift efter 100 drifttimmar (NGK CMR 6 H eller Bosch USR 4AC, 0,5 mm)",
+  "Rengör luftfiltret; byt det om det är skadat",
+  "Rengör bränsletank, kedjeoljetank, fläkthusets luftintag och cylinderflänsar",
+  "Kontrollera kedjehjul, svärd och sågkedja; avgrada, fila eller byt",
+  "Kontrollera kedjefångare och vibrationsdämpare",
+  "Efterdra åtkomliga skruvar och muttrar; byt skadad säkerhetsdekal",
+]
+verkstad_rubrik = "Utförs av återförsäljare"
+verkstad_kolumn = "Serviceåtgärd (auktoriserad STIHL-återförsäljare)"
+verkstad = [
+  "Kedjebroms – kontrolleras vid behov",
+  "Bränslehandpump – repareras vid skada",
+  "Vibrationsdämpare – byts vid skada",
+  "Förgasare – repareras om sågkedjan inte står still vid tomgång",
+]
+notis_sida2 = "<strong>Motorolja:</strong> MS 201 har tvåtaktsmotor. Motorn smörjs av tvåtaktsoljan i bränslet (1:50), så det finns inget separat motoroljebyte. Kedjan smörjs med kedjeolja, helst biologisk (till exempel STIHL BioPlus)."
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Tvåtakt, 35,2 cm³<br>1,8 kW"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Bensin + tvåtaktsolja 1:50<br>Tank 0,31 l"
+
+[[tekniska_data]]
+rubrik = "Kedjeolja"
+text = "Biologisk kedjeolja<br>Tank 0,22 l"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "NGK CMR 6 H<br>Avstånd 0,5 mm"
+
+[[tekniska_data]]
+rubrik = "Tomgång"
+text = "3 000 varv/min"
+
+[[kolumner]]
+text = "Före arbete / tankning"
+
+[[kolumner]]
+text = "Efter arbetet"
+
+[[kolumner]]
+text = "Vecka"
+
+[[kolumner]]
+text = "Månad"
+
+[[kolumner]]
+text = "År"
+
+[[kolumner]]
+text = "Vid behov / fel"
+
+[[rader]]
+text = "<b>Hela maskinen</b> – kontrollera skick och täthet; rengör efter arbetet"
+kryss = ["x", "x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Reglage och kedjebroms</b> – funktionskontroll"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Sågkedja</b> – kontrollera skärpa, spänning och smörjning; fila"
+kryss = ["x", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Svärd</b> – kontrollera; avgrada (vecka); rengör och vänd; byt vid skada"
+kryss = ["x", "", "x", "", "", "x"]
+
+[[rader]]
+text = "<b>Kedjehjul</b> – kontrollera"
+kryss = ["", "", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Förgasare</b> – tomgång: kedjan får inte rotera; kontrollera bränslepumpen"
+kryss = ["x", "", "", "", "", ""]
+
+[[rader]]
+text = "<b>Vibrationsdämpare, kedjefångare</b> – kontrollera; byt skadad fångare"
+kryss = ["x", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Luftintag och cylinderflänsar</b> – rengör"
+kryss = ["", "x", "x", "x", "", "x"]
+
+[[rader]]
+text = "<b>Sughuvud i bränsletanken</b> – kontrollera, rengör (månad); byt (år)"
+kryss = ["", "", "", "x", "x", "x"]
+
+[[rader]]
+text = "<b>Bränsletank och kedjeoljetank</b> – rengör"
+kryss = ["", "", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör; byt vid skada"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Tändstift</b> – justera avståndet vid fel; byt efter 100 drifttimmar"
+kryss = ["", "", "", "", "", "x"]
+
+[[rader]]
+text = "<b>Skruvar, muttrar och säkerhetsdekal</b> – efterdra; byt skadad dekal"
+kryss = ["", "", "", "", "", "x"]
