@@ -1,0 +1,110 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: STIGA Park 120 / Park 220 bruksanvisning 171501260/6, 11/2019 (finska avsnitt 9–13 och tekniska data, översatt).
+# Park 220 = Type V 302 S, motor B&S Power Built 3130 AVS. Serviceschemat (kap. 13) kontrollerat mot sidan som bild 2026-12-16.
+rubrik = "Stiga sittgräsklippare"
+namn = "Stiga Park 220"
+modell = "Stiga Park 220"
+sakerhet = "Ställ maskinen på plan mark, dra åt parkeringsbromsen, stäng av motorn och ta ur nyckeln före allt underhåll. Motor och ljuddämpare är heta efter körning. Använd inte högtryckstvätt. Batterisyra är frätande: skölj med mycket vatten."
+intervall = "<strong>Intervall:</strong> h = drifttimmar. Gör åtgärden när timmarna eller tiden kommer först. Vid hög belastning eller hög temperatur: byt motorolja var 25:e h eller var 4:e månad. Rengör luftintaget oftare i damm. Luftfilter och tändstift: se motorns egen bruksanvisning. Åtgärder för återförsäljare eller serviceverkstad finns på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt motorolja (1,4 l SAE 10W-30) när motorn är varm",
+  "Smörj styrkedjor, mittled, remskivor, vajrar och framaxel",
+  "Kontrollera drivremmar och styrning; justera styrkedjorna vid glapp",
+  "Rengör hela maskinen, särskilt klippaggregatets undersida",
+  "Laga lackskador så att det inte rostar",
+  "Före förvaring: kör slut på bränslet, ladda batteriet, ställ maskinen torrt under tak",
+]
+verkstad_rubrik = "Utförs av återförsäljare eller serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (återförsäljare eller auktoriserad Stiga-verkstad)"
+verkstad = [
+  "Klippaggregat – kontrollera slitage (bruksanvisningen: före varje användning)",
+  "Klippaggregat – service enligt Stigas serviceguide",
+  "Service och kontroll av säkerhetsanordningar – en gång per år (rekommenderas)",
+  "Alla justeringar och reparationer som inte står i bruksanvisningen",
+]
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje service och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "B&amp;S 3130 AVS, 344 cm³<br>7,4 kW"
+
+[[tekniska_data]]
+rubrik = "Motorolja"
+text = "1,4 l, SAE 10W-30<br>Klass SJ eller högre"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "Champion XC12YC<br>Avstånd 0,75 mm"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Blyfri bensin<br>Tank 4,2 l"
+
+[[tekniska_data]]
+rubrik = "Batteri / däck"
+text = "12 V<br>1 bar fram och bak"
+
+[[kolumner]]
+text = "Före<br>användning"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Efter<br>användning"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Första<br>gången 5&nbsp;h"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Var 50:e<br>timme"
+bredd = "17mm"
+
+[[kolumner]]
+text = "Var 100:e<br>timme"
+bredd = "17mm"
+
+[[rader]]
+text = "<b>Skruvar och muttrar</b> – kontrollera att allt sitter fast"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Säkerhetsanordningar och reglage</b> – kontrollera"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Däcktryck</b> – 1 bar fram och bak"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån på plan mark; inte över FULL"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Rengöring</b> – rengör maskinen och motorns kylluftintag; leta efter olje- och bränsleläckage"
+kryss = ["", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Smörjning</b> – styrkedjor, mittled, remskivor, vajrar, framaxel; även efter varje tvätt"
+kryss = ["", "", "", "x", ""]
+
+[[rader]]
+text = "<b>Drivremmar</b> – kontrollera slitage"
+kryss = ["", "", "x", "x", ""]
+
+[[rader]]
+text = "<b>Styrning</b> – kontrollera glapp; justera styrkedjorna"
+kryss = ["", "", "x", "", "x"]
+
+[[rader]]
+text = "<b>Motorolja</b> – byt (1,4 l), sedan var 50:e h eller var 12:e månad"
+kryss = ["", "", "x", "x", ""]
+
+[[rader]]
+text = "<b>Luftintag</b> – rengör motorns kylluftintag"
+kryss = ["", "", "", "x", ""]
+
+[[rader]]
+text = "<b>Batteri</b> – ladda före förvaring och var 4:e månad under förvaring"
+kryss = ["", "", "", "", ""]
