@@ -5,7 +5,7 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 ## Läge just nu
 
 - **Alla HTML-sidor byggs** med `python3 build.py` från `src/`. Översiktssidorna från `src/site.toml` och `src/layout.html`, maskinsidorna från `src/maskiner/<fil>.toml` och `src/maskin.html`. Redigera aldrig de byggda filerna för hand. Kör `python3 build.py` efter varje ändring i `src/` och committa både `src/` och de byggda filerna. Se `README.md`, Bygga webbplatsen.
-- `index.html` är startsidan med två kort: Examensdelar och Servicescheman. Se `README.md`, Sidstruktur för webbplatsen.
+- `index.html` är startsidan med två kort: Examensdelar och Servicescheman, och knappen "Skriv ut alla servicescheman". Den öppnar `alla-servicescheman.html`, som byggs automatiskt av alla länkade maskinsidor i kortens ordning. Se `README.md`, Sidstruktur för webbplatsen.
 - `examensdelar.html` har sex examensdelar (tre obligatoriska, tre valbara) ur grundexamen inom rengörings- och fastighetsservicebranschen, kompetensområdet för fastighetsskötsel, OPH-6473-2025 (gäller från 1.8.2026). Inget lektionsmaterial finns ännu. Källa, koder och ePerusteet-länkar finns i `dokument/referenser.md`. En lokal kopia av hela examensgrunden (med yrkeskunskapskrav och bedömning per examensdel) ligger i `dokument/` som JSON. Lägg inte till examensdelar som användaren inte valt.
 - `servicescheman.html` har ett kort per maskintyp (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Översikten över servicescheman.
 - Schemana används i Fastighetsskötare KSS (yrkesutbildning med krävande särskilt stöd). Skriv enkelt och tydligt, särskilt på startsidan.

@@ -25,6 +25,15 @@ underrad = "Maskinunderhåll"
 text = "Här finns scheman för skötsel av maskinerna."
 fil = "servicescheman.html"
 
+# Knapp under korten: skriver ut alla färdiga servicescheman i kortens ordning.
+[startsida.utskrift]
+fil = "alla-servicescheman.html"
+title = "Optima – alla servicescheman"
+text = "Skriv ut alla servicescheman"
+hjalp = "Alla färdiga scheman skrivs ut på en gång."
+knapp = "Skriv ut alla servicescheman"
+tillbaka = "index.html"
+
 # ---------------------------------------------------------------- Examensdelar
 [examensdelar]
 fil = "examensdelar.html"

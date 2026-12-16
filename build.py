@@ -97,6 +97,23 @@ def checklist(rubrik, rader):
 
 def machine(template, adress, m):
     """En maskinsida med tre A4-sidor: serviceschema, årsservice, servicedagbok."""
+    body = ('<div class="toolbar"><a class="back" href="servicescheman.html">&larr; Alla scheman</a>'
+            '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + sheets(adress, m))
+    return template.replace("{{title}}", f"{m['rubrik']} – {m['namn']}").replace("{{body}}", body)
+
+
+def all_machines(template, a, machines):
+    """En sida med alla färdiga scheman efter varandra, för utskrift i ett svep.
+    Med #skriv-ut i adressen öppnas utskriftsdialogen direkt."""
+    body = (f'<div class="toolbar"><a class="back" href="{a["tillbaka"]}">&larr; Tillbaka</a>'
+            f'<button onclick="window.print()">{a["knapp"]}</button></div>\n'
+            + "\n".join(machines)
+            + '\n<script>if(location.hash=="#skriv-ut")addEventListener("load",()=>setTimeout(()=>print(),300))</script>')
+    return template.replace("{{title}}", a["title"]).replace("{{body}}", body)
+
+
+def sheets(adress, m):
+    """Maskinens A4-sidor (3, eller 4 med smörjpunkter) som HTML."""
     namn, modell, rubrik = m["namn"], m.get("modell", ""), m["rubrik"]
     ctx = m.get("ctx", namn.upper())
 
@@ -166,9 +183,7 @@ def machine(template, adress, m):
               f'<p>{sp["text"]}</p>\n<div class="lube"><img src="data:image/png;base64,{bild}" alt="{sp["alt"]}"/>'
               f'<ol>{punkter}</ol></div>\n<p class="note">{sp["notis"]}</p>\n{end(4)}')
 
-    body = ('<div class="toolbar"><a class="back" href="servicescheman.html">&larr; Alla scheman</a>'
-            '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + s1 + "\n" + s2 + "\n" + s3 + s4)
-    return template.replace("{{title}}", f"{rubrik} – {namn}").replace("{{body}}", body)
+    return s1 + "\n" + s2 + "\n" + s3 + s4
 
 
 def build():
@@ -179,7 +194,10 @@ def build():
 
     s = site["startsida"]
     pages[s["fil"]] = page(layout, adress, s,
-                           grid(card(i, k, "Öppna", "", "") for i, k in enumerate(s["kort"], 1)),
+                           grid(card(i, k, "Öppna", "", "") for i, k in enumerate(s["kort"], 1))
+                           + (f'\n<p class="printall"><a class="knapp" href="{s["utskrift"]["fil"]}#skriv-ut">'
+                              f'{s["utskrift"]["text"]}</a> {s["utskrift"].get("hjalp", "")}</p>'
+                              if s.get("utskrift") else ""),
                            crumb=False)
 
     e = site["examensdelar"]
@@ -193,13 +211,23 @@ def build():
     pages[m["fil"]] = page(layout, adress, m, "\n".join(grouped(m)))
 
     template = (SRC / "maskin.html").read_text(encoding="utf-8")
-    rubriker = {}
+    rubriker, datafiler = {}, {}
     for f in sorted((SRC / "maskiner").glob("*.toml")):
         data = tomllib.loads(f.read_text(encoding="utf-8"))
         if data["rubrik"].lower() in rubriker:
             raise SystemExit(f"{f.name}: rubriken '{data['rubrik']}' finns redan i {rubriker[data['rubrik'].lower()]}")
         rubriker[data["rubrik"].lower()] = f.name
         pages[f.stem + ".html"] = machine(template, adress, data)
+        datafiler[f.stem + ".html"] = data
+
+    if s.get("utskrift"):
+        filer = []
+        for g in site["servicescheman"]["grupper"]:
+            for k in g["kort"]:
+                if k.get("fil") in datafiler and k["fil"] not in filer:
+                    filer.append(k["fil"])
+        pages[s["utskrift"]["fil"]] = all_machines(template, s["utskrift"],
+                                                   [sheets(adress, datafiler[f]) for f in filer])
     return site, pages
 
 
