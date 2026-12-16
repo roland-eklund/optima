@@ -106,7 +106,7 @@ ingress = "Här finns scheman för skötsel av maskinerna i utbildningen. Välj 
 todo_underrad = "Schema saknas ännu"
 todo_text = "Schemat görs när bruksanvisningen finns."
 knapp = "Öppna schema"
-notis = "<strong>Observera:</strong> Schemana bygger på maskinernas bruksanvisningar. Motorsågens schema är ett allmänt exempel. Om ett schema inte stämmer med maskinens bruksanvisning, följ bruksanvisningen."
+notis = "<strong>Observera:</strong> Schemana bygger på maskinernas bruksanvisningar. Om ett schema inte stämmer med maskinens bruksanvisning, följ bruksanvisningen."
 
 [[servicescheman.grupper]]
 namn = "Grönytor"
@@ -159,9 +159,9 @@ fil = "norcar-a7545.html"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Motorsåg"
-underrad = "Generell tvåtaktsmotorsåg"
-text = "Vad du gör varje dag, varje vecka och varje månad. Årsservice och servicedagbok."
-fil = "motorsag.html"
+underrad = "STIHL MS 201 C-M"
+text = "Vad du kontrollerar före arbetet och varje vecka. Årsservice och servicedagbok."
+fil = "stihl-ms201.html"
 
 [[servicescheman.grupper.kort]]
 rubrik = "Högtryckstvätt"

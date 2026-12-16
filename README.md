@@ -15,7 +15,6 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `index.html` | Startsida med ett kort per huvuddel (Examensdelar, Servicescheman). Byggd |
 | `examensdelar.html` | Översikt med ett kort per examensdel. Byggd |
 | `servicescheman.html` | Översikt med ett kort per maskintyp. Byggd |
-| `motorsag.html` | Motorsåg (generell tvåtaktsmotorsåg). Byggd |
 | `stihl-fs91.html` | STIHL FS 91 (röjsåg/trimmer, fyrtakt). Byggd |
 | `husqvarna-r214tc.html` | Husqvarna R 214TC (åkgräsklippare). Byggd |
 | `husqvarna-125b.html` | Husqvarna 125B (lövblås, tvåtakt). Byggd |

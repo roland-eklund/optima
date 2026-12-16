@@ -9,12 +9,11 @@ Statisk webbplats (GitHub Pages) med utbildningsmaterial för Fastighetsskötare
 - `examensdelar.html` har sex examensdelar (tre obligatoriska, tre valbara) ur grundexamen inom rengörings- och fastighetsservicebranschen, kompetensområdet för fastighetsskötsel, OPH-6473-2025 (gäller från 1.8.2026). Inget lektionsmaterial finns ännu. Källa, koder och ePerusteet-länkar finns i `dokument/referenser.md`. En lokal kopia av hela examensgrunden (med yrkeskunskapskrav och bedömning per examensdel) ligger i `dokument/` som JSON. Lägg inte till examensdelar som användaren inte valt.
 - `servicescheman.html` har ett kort per maskintyp (14 st, i tre grupper). Typer utan schema har ett gråtonat kort `card todo`. Se `README.md`, Översikten över servicescheman.
 - Schemana används i Fastighetsskötare KSS (yrkesutbildning med krävande särskilt stöd). Skriv enkelt och tydligt, särskilt på startsidan.
-- `motorsag.html`: generell tvåtaktsmotorsåg (generellt exempel, ingen specifik manual).
 - `stihl-fs91.html`: STIHL FS 91, fyrtaktsmotor. Bygger på bruksanvisning 0458-426-9101-A.
 - `husqvarna-r214tc.html`: Husqvarna R 214TC. Bygger på bruksanvisning 1686-006, 13.10.2025.
 - `husqvarna-125b.html`: Husqvarna 125B lövblås (tvåtakt). Bygger på bruksanvisning 214-015, 10.06.2026, som gäller 125B och 125BVX; poster för 125BVX (uppsamlingspåse, sugrör) är utelämnade.
 - `husqvarna-325ilk.html`: Husqvarna 325iLK + TAB850 batteritrimmer (36 V). Bygger på bruksanvisning 785-012, 24.11.2026.
-- `stihl-ms201.html`: STIHL MS 201 C-M motorsåg (tvåtakt). Bygger på bruksanvisning 0458-598-9121-C. Kortet Motorsåg pekar fortfarande på det generella `motorsag.html`; användaren avgör om det ska bytas.
+- `stihl-ms201.html`: STIHL MS 201 C-M motorsåg (tvåtakt). Bygger på bruksanvisning 0458-598-9121-C. Ersatte det generella motorsågsschemat `motorsag.html` 2026-12-16 (användarens beslut).
 - `norcar-a7545.html`: Norcar a7545 minilastare (Kubota V1505T, diesel). Bygger på bruksanvisning 8000461, utgåva 06/2017, finska originalet, som gäller både a7236 och a7545. Användaren var osäker på modellen; bekräfta mot typskylten. Komfortkabinen (tillval) är utelämnad. Serviceschemat är kontrollerat mot sidan som bild (2026-12-16). Tekniska data anger hydraulolja 35 l, skötselanvisningen tanken cirka 50 l; 35 l används.
 - Layout och logotyp följer Optimas grafiska manual (2022, uppdaterad maj 2023). Logotyp, siluett och CSS finns en gång i `src/maskin.html` och `src/layout.html` och bäddas in i varje byggd fil.
 - Sidfotens adress: Åminnevägen 2A Nykarleby. Den ska vara identisk i alla filer.
