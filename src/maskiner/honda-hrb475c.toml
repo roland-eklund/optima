@@ -1,0 +1,100 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Honda HRB 475C / HRB 476C bruks- och serviceanvisningar, Oy Brandt Ab (finska/svenska, skannad, utan nummer; PDF från 2003).
+# Serviceschema s. 45, service s. 43–57, tekniska data s. 60. Kontrollerat mot sidorna som bild 2026-12-16.
+# HRB 475C finns som SDE (självgående) och PDE (skjuts för hand); schemat gäller båda. Gnistdämparen (tillval på 475C) är utelämnad.
+rubrik = "Honda HRB 475C gräsklippare"
+namn = "Honda HRB 475C"
+modell = "Honda HRB 475C"
+sakerhet = "Stoppa motorn och lossa tändstiftskabeln före allt underhåll. Ljuddämparen är het efter körning. Använd kraftiga handskar vid arbete med kniven. Töm förgasaren på bränsle och luta klipparen med förgasarsidan uppåt. Tvätta aldrig luftfiltret i bensin."
+intervall = "<strong>Intervall:</strong> h = drifttimmar. Gör åtgärden när timmarna eller tiden kommer först. Rengör luftfiltret oftare i damm. Spola och borsta klipparens undersida efter varje användning. Åtgärder för Honda-verkstad finns på sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt motorolja (0,55 l SAE 10W-40) när motorn är varm",
+  "Rengör luftfiltret; byt pappfiltret om det behövs",
+  "Kontrollera och rengör tändstiftet (NGK BPR6ES, 0,7–0,8 mm)",
+  "Slipa kniven: fila bara översidan, behåll vinkeln och balansen; dra åt 50–60 Nm",
+  "Svänghjulsbroms: bromsbelägg minst 3 mm, spel 0,5–1,5 mm",
+  "Självgående (SDE): kontrollera spelet i drivkopplingens reglage, 5 mm",
+  "Rengör klipparens undersida, ta bort rost och lägg på skyddsfärg före förvaring",
+]
+verkstad_rubrik = "Utförs av Honda-verkstad"
+verkstad_kolumn = "Serviceåtgärd (Honda-verkstad)"
+verkstad = [
+  "Knivkoppling – kontrollera (första 5 h, sedan var 6:e månad eller 50 h)",
+  "Ventilspel – kontrollera och justera (varje år eller 100 h)",
+  "Bränsletank och bränslefilter – rengör (varje år eller 100 h)",
+  "Bränsleslang – kontrollera, byt vid behov (vartannat år)",
+]
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje service och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Honda GCV 135, fyrtakt<br>135 cm³, 3,3 kW"
+
+[[tekniska_data]]
+rubrik = "Motorolja"
+text = "0,55 l, SAE 10W-40<br>API SG eller SF"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "NGK BPR6ES<br>Avstånd 0,7–0,8 mm"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Blyfri 95<br>Tank 1,1 l"
+
+[[tekniska_data]]
+rubrik = "Kniv"
+text = "Åtdragning 50–60 Nm<br>Tomgång 1700 varv/min"
+
+[[kolumner]]
+text = "Före<br>användning"
+bredd = "19mm"
+
+[[kolumner]]
+text = "Första<br>gången 5&nbsp;h"
+bredd = "19mm"
+
+[[kolumner]]
+text = "Var 3:e mån.<br>/ 25&nbsp;h"
+bredd = "19mm"
+
+[[kolumner]]
+text = "Var 6:e mån.<br>/ 50&nbsp;h"
+bredd = "19mm"
+
+[[rader]]
+text = "<b>Motorolja</b> – kontrollera nivån"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Motorolja</b> – byt (0,55 l) när motorn är varm"
+kryss = ["", "x", "", "x"]
+
+[[rader]]
+text = "<b>Luftfilter</b> – kontrollera"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör med tryckluft inifrån eller knacka ur dammet"
+kryss = ["", "", "x", ""]
+
+[[rader]]
+text = "<b>Gräsuppsamlare</b> – rengör"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Kniv och knivbultar</b> – kontrollera"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Tändstift</b> – kontrollera och rengör"
+kryss = ["", "", "", "x"]
+
+[[rader]]
+text = "<b>Knivkopplingens vajer</b> – kontrollera och justera; motorn och kniven ska stanna när reglaget släpps"
+kryss = ["x", "x", "", "x"]
+
+[[rader]]
+text = "<b>Gasvajer</b> – kontrollera och justera; spel 0–1 mm i chokeläge"
+kryss = ["", "x", "", "x"]

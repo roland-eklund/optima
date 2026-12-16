@@ -133,6 +133,12 @@ text = "Skötsel av motorn före arbetet och under säsongen. Årsservice och se
 fil = "honda-gcv145.html"
 
 [[servicescheman.grupper.kort]]
+rubrik = "Manuell gräsklippare"
+underrad = "Honda HRB 475C"
+text = "Vad du kontrollerar före arbetet och under säsongen. Årsservice och servicedagbok."
+fil = "honda-hrb475c.html"
+
+[[servicescheman.grupper.kort]]
 rubrik = "Sittgräsklippare"
 underrad = "Stiga Park 220"
 text = "Vad du kontrollerar före och efter arbetet. Årsservice och servicedagbok."

@@ -1,7 +1,7 @@
 # Serviceschema. Kör python3 build.py efter ändring.
 # Källa: Honda GCV145/GCV170/GCV200 instruktionsbok 3FZ9M600 (finska, 2018), översatt. Användaren valde GCV145.
 # Huoltoaikataulu (s. 3) kontrollerad mot sidan som bild 2026-12-16. Manualen gäller bara motorn, inte klipparens chassi.
-rubrik = "Honda gräsklippare"
+rubrik = "Honda GCV145 gräsklippare"
 namn = "Honda GCV145"
 modell = "Gräsklippare med Honda GCV145"
 sakerhet = "Stäng av motorn och dra av tändkabelskon före underhåll. Låt motor och ljuddämpare svalna. Kör aldrig motorn inomhus (avgaser). Rengör inte delar med bensin. Vid tippning: förgasaren och luftfiltret ska peka uppåt."

@@ -25,6 +25,7 @@ Utbildningsmaterial för Fastighetsskötare KSS: examensdelar med lektionsmateri
 | `norcar-a7236.html` | Norcar a7236 (minilastare, diesel). Byggd |
 | `stiga-park220.html` | Stiga Park 220 (sittgräsklippare, B&S-motor). Byggd |
 | `honda-gcv145.html` | Gräsklippare med Honda GCV145-motor (fyrtakt). Byggd |
+| `honda-hrb475c.html` | Honda HRB 475C (manuell gräsklippare, GCV 135-motor). Byggd |
 | `.nojekyll` | Talar om för GitHub Pages att filerna ska serveras som de är |
 | `dokument/` | Lokal mapp för manualer, bruksanvisningar (PDF) och `referenser.md` med länkar och förteckning över manualer per maskin. Laddas inte upp |
 | `.gitignore` | Håller `dokument/` och utskrifts-PDF:er utanför repot |
