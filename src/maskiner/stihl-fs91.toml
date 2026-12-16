@@ -1,4 +1,5 @@
 # Serviceschema. Kör python3 build.py efter ändring.
+# Källa: STIHL FS 91 bruksanvisning 0458-426-9101-A (svenska): skötsel och underhåll s. 33–35. Kontrollerad mot sidorna som bild 2026-12-16.
 namn = "STIHL FS 91"
 modell = "STIHL FS 91"
 sakerhet = "Stäng av motorn, låt den svalna och dra av tändkabelskon före underhåll. Använd skyddshandskar vid arbete med skärverktyg. Använd inte en defekt maskin."
@@ -67,16 +68,16 @@ text = "År"
 text = "Vid behov / fel"
 
 [[rader]]
-text = "<b>Hela maskinen</b> – visuell kontroll (skick, täthet) före arbetet, rengör efteråt"
-kryss = ["x", "x", "", "", "", ""]
+text = "<b>Hela maskinen</b> – kontrollera skick och täthet; rengör; byt trasiga delar"
+kryss = ["x", "x", "", "", "", "x"]
 
 [[rader]]
 text = "<b>Manöverhandtag</b> – funktionskontroll (gas, spärr, stoppknapp)"
 kryss = ["x", "", "", "", "", ""]
 
 [[rader]]
-text = "<b>Skärverktyg</b> – visuell kontroll, kontrollera att det sitter fast"
-kryss = ["x", "", "", "", "", ""]
+text = "<b>Skärverktyg</b> – kontrollera skick och att det sitter fast; byt vid skada"
+kryss = ["x", "", "", "", "", "x"]
 
 [[rader]]
 text = "<b>Metallskärverktyg</b> – slipa"
@@ -91,16 +92,16 @@ text = "<b>Bränslehandpump</b> – kontrollera (om sådan finns)"
 kryss = ["x", "", "", "", "", ""]
 
 [[rader]]
-text = "<b>Förgasare</b> – kontrollera tomgången – skärverktyget får inte rotera"
-kryss = ["x", "", "", "", "", ""]
+text = "<b>Förgasare</b> – tomgång: skärverktyget får inte rotera; ställ in vid behov"
+kryss = ["x", "", "", "", "", "x"]
 
 [[rader]]
 text = "<b>Kylluftsintag</b> – visuell kontroll efter arbetet, rengör vid behov"
 kryss = ["", "x", "", "", "", "x"]
 
 [[rader]]
-text = "<b>Drev</b> – kontrollera drevfett (var 25:e drifttimme)"
-kryss = ["", "", "x", "", "", ""]
+text = "<b>Drev</b> – kontrollera drevfett (var 25:e drifttimme); fyll på vid behov"
+kryss = ["", "", "x", "", "", "x"]
 
 [[rader]]
 text = "<b>Luftfilter</b> – visuell kontroll"
