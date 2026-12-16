@@ -19,7 +19,7 @@ verkstad_kolumn = "Serviceåtgärd (Husqvarna-serviceverkstad)"
 verkstad = [
   "Regelbunden service enligt verkstadens serviceintervall",
 ]
-notis_sida2 = "<strong>Batteridriven:</strong> 325iLK Den har ingen motorolja, inget bränsle, inget tändstift och inget luftfilter."
+notis_sida2 = "<strong>Batteridriven:</strong> 325iLK har ingen motorolja, inget bränsle, inget tändstift och inget luftfilter."
 dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
 
 [[tekniska_data]]
