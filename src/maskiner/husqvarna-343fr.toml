@@ -1,0 +1,122 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Husqvarna bruksanvisning 343F, 345FX, 345FXT, 343FR, 343FRM, 343R, 345RX, 2010-04 (svenska s. 2–41):
+# underhållsschema s. 35, tekniska data för 343FR s. 38, bränsle s. 22. 343FR har ljuddämpare utan katalysator,
+# så posten om gnistfångarnät i katalysatorljuddämpare är utelämnad.
+namn = "Husqvarna 343FR"
+modell = "Husqvarna 343FR"
+sakerhet = "Använd aldrig en maskin med defekt säkerhetsutrustning. Klarar maskinen inte alla kontroller ska den lämnas till serviceverkstad för reparation. Använd skyddshandskar."
+intervall = "<strong>Intervall:</strong> Användaren får bara utföra det underhåll som beskrivs i bruksanvisningen. Mer omfattande ingrepp görs av auktoriserad serviceverkstad, se sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Byt tändstift (Champion RCJ 6Y, radioavstört, elektrodavstånd 0,5 mm)",
+  "Byt vibrationsisolatorerna (efter varje säsong, minst en gång per år)",
+  "Smörj drivaxeln med specialfett (var tredje månad)",
+  "Kontrollera bränslefilter och bränsleslang; byt vid behov",
+  "Rengör kylsystem, förgasare och gnistfångarnät; byt luftfilter vid behov",
+  "Kontrollera koppling, kopplingsfjädrar och kopplingstrumma",
+  "Kontrollera klinga, trimmerhuvud, skydd och selens säkerhetsutlösning",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (auktoriserad Husqvarna-serviceverkstad)"
+verkstad = [
+  "Koppling, kopplingsfjädrar och kopplingstrumma – byt vid slitage",
+  "Reparation när maskinen inte klarar säkerhetskontrollerna",
+  "Mer omfattande ingrepp som inte beskrivs i bruksanvisningen",
+]
+notis_sida2 = "<strong>Motorolja:</strong> 343FR har tvåtaktsmotor. Motorn smörjs av tvåtaktsoljan i bränslet (1:50, 2 %), så det finns inget separat motoroljebyte."
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Tvåtakt, 45 cm³<br>2,0 kW"
+
+[[tekniska_data]]
+rubrik = "Bränsle"
+text = "Minst 90 RON + olja 1:50<br>Tank 0,9 l"
+
+[[tekniska_data]]
+rubrik = "Tändstift"
+text = "Champion RCJ 6Y<br>Avstånd 0,5 mm"
+
+[[tekniska_data]]
+rubrik = "Varvtal"
+text = "Tomgång 2 800 varv/min<br>Max rus 12 500 varv/min"
+
+[[tekniska_data]]
+rubrik = "Vikt"
+text = "8,2 kg utan bränsle<br>och skärutrustning"
+
+[[kolumner]]
+text = "Dagligen"
+
+[[kolumner]]
+text = "Varje<br>vecka"
+
+[[kolumner]]
+text = "Varje<br>månad"
+
+[[kolumner]]
+text = "Var 3:e<br>månad"
+
+[[kolumner]]
+text = "Varje<br>säsong"
+
+[[rader]]
+text = "<b>Maskinen</b> – rengör; skruvar och muttrar åtdragna; inget bränsleläckage"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Sele och styre</b> – hela och fasta; selens säkerhetsutlösning (månad)"
+kryss = ["x", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Reglage</b> – spärr, gas och stopp fungerar; klingan stilla på tomgång"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Luftfilter</b> – rengör; byt vid behov"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Skydd</b> – oskadat och utan sprickor; byt efter slag eller sprickor"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Klinga och trimmerhuvud</b> – centrerad, skarp, utan sprickor; byt vid skada"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Låsmutter och transportskydd</b> – låsmutter åtdragen; transportskyddet helt"
+kryss = ["x", "", "", "", ""]
+
+[[rader]]
+text = "<b>Startapparat</b> – kontrollera startapparaten och linan"
+kryss = ["", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Vibrationsisolatorer</b> – kontrollera; byt varje säsong, minst en gång per år"
+kryss = ["", "x", "", "", "x"]
+
+[[rader]]
+text = "<b>Tändstift</b> – rengör, kontrollera avståndet 0,5 mm (vecka); byt (månad)"
+kryss = ["", "x", "x", "", ""]
+
+[[rader]]
+text = "<b>Kylsystem, förgasare, gnistfångarnät</b> – rengör; byt nätet vid behov"
+kryss = ["", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Vinkelväxel</b> – fylld till 3/4 med smörjmedel; fyll på specialfett"
+kryss = ["", "x", "", "", ""]
+
+[[rader]]
+text = "<b>Bränslefilter, bränsleslang och kablar</b> – kontrollera; byt vid behov"
+kryss = ["", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Koppling</b> – kontrollera kopplingsfjädrar och kopplingstrumma"
+kryss = ["", "", "x", "", ""]
+
+[[rader]]
+text = "<b>Drivaxel</b> – smörj med specialfett"
+kryss = ["", "", "", "x", ""]
