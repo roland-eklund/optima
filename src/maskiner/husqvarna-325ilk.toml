@@ -1,0 +1,99 @@
+# Serviceschema. Kör python3 build.py efter ändring.
+# Källa: Husqvarna bruksanvisning 325iLK+TAB850, 785-012, 24.11.2026 (svenska s. 598–620):
+# underhållsschema s. 614–615, tekniska data s. 617, batteri, laddare och trimmerlina s. 618.
+namn = "Husqvarna 325iLK"
+modell = "Husqvarna 325iLK + TAB850"
+sakerhet = "Läs säkerhetskapitlet innan du utför underhåll. Ta bort batteriet innan du utför underhåll. Rengör med torr trasa, använd inte vatten."
+intervall = "<strong>Intervall:</strong> Utöver underhållsschemat ska en Husqvarna-serviceverkstad utföra service på produkten regelbundet. Fråga verkstaden om serviceintervallen, se sida 2. Tillverkarens bruksanvisning har företräde."
+egen_service = [
+  "Genomför samtliga regelbundna kontroller (sida 1)",
+  "Kontrollera vinkelväxelns fettnivå; fyll på Husqvarna vinkelväxelfett vid behov",
+  "Smörj drivaxelns ände (splinesförbandet) på det delbara riggröret",
+  "Kontrollera skärutrustning och skydd; byt skadade delar och trimmerlina (Ø 2,0–2,4 mm)",
+  "Rengör produkt, batteri och laddare med torr trasa; håll kontakter och styrspår rena",
+  "Kontrollera batteri, batteriladdare, kablar och anslutningar",
+  "Före förvaring: ladda batteriet till 30–50 % och förvara det skilt från laddaren",
+]
+verkstad_rubrik = "Utförs av serviceverkstad"
+verkstad_kolumn = "Serviceåtgärd (Husqvarna-serviceverkstad)"
+verkstad = [
+  "Regelbunden service enligt verkstadens serviceintervall",
+]
+notis_sida2 = "<strong>Batteridriven:</strong> 325iLK Den har ingen motorolja, inget bränsle, inget tändstift och inget luftfilter."
+dagbok_text = "Spara servicedagboken tillsammans med maskinens dokumentation. Registrera varje årsservice och eventuella större reparationer."
+
+[[tekniska_data]]
+rubrik = "Motor"
+text = "Borstlös (BLDC) 36 V<br>5 800 varv/min"
+
+[[tekniska_data]]
+rubrik = "Batteri"
+text = "40-B220X, litiumjon<br>36 V, 6,0 Ah"
+
+[[tekniska_data]]
+rubrik = "Batteriladdare"
+text = "40-C500X<br>500 W"
+
+[[tekniska_data]]
+rubrik = "Trimmerlina"
+text = "Ø 2,0–2,4 mm, vriden<br>Huvud T25 / T35"
+
+[[tekniska_data]]
+rubrik = "Klippbredd / vikt"
+text = "420 mm<br>3,8 kg utan batteri"
+
+[[kolumner]]
+text = "Dagligen"
+
+[[kolumner]]
+text = "Varje<br>vecka"
+
+[[kolumner]]
+text = "Varje<br>månad"
+
+[[kolumner]]
+text = "Var 30:e<br>drifttimme"
+
+[[rader]]
+text = "<b>Utvändiga delar</b> – rengör med torr trasa, inte vatten"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Reglage</b> – på/av-knapp, gasreglage, spärr och alla kontroller fungerar och är hela"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Handtag</b> – torra, rena och fria från olja och fett"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Skärutrustning och skydd</b> – kontrollera skador; byt skadade delar"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Skruvar och muttrar</b> – kontrollera att de är åtdragna"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Batteri</b> – låses fast av frigöringsknapparna; är helt och laddat"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Batteriladdare</b> – fungerar och är hel"
+kryss = ["x", "", "", ""]
+
+[[rader]]
+text = "<b>Kablar, kopplingar och anslutningar</b> – undersök; hela och rena"
+kryss = ["", "x", "", ""]
+
+[[rader]]
+text = "<b>Vinkelväxel</b> – kontrollera fettnivån; fyll på Husqvarna vinkelväxelfett"
+kryss = ["", "x", "", ""]
+
+[[rader]]
+text = "<b>Anslutningar</b> – mellan batteri och produkt, och mellan batteri och laddare"
+kryss = ["", "", "x", ""]
+
+[[rader]]
+text = "<b>Drivaxelns ände</b> (delbart riggrör) – smörj med fett"
+kryss = ["", "", "", "x"]
