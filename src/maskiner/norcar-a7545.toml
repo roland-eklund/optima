@@ -65,7 +65,7 @@ text = "<b>Maskinen</b> – rengör; kylaren med vattenslang eller tryckluft"
 kryss = ["vb", "", "", ""]
 
 [[rader]]
-text = "<b>Smörjpunkter</b> – smörj alla 19 punkter (bild 6) med kalciumbaserat fett"
+text = "<b>Smörjpunkter</b> – smörj alla 19 punkter (bild på sida 4) med kalciumbaserat fett"
 kryss = ["vb", "x", "", ""]
 
 [[rader]]
@@ -119,3 +119,31 @@ kryss = ["", "", "x", "x"]
 [[rader]]
 text = "<b>Midjeled</b> – kontrollera spelet; byt om spelet är större än 2 mm"
 kryss = ["", "", "x", "x"]
+
+# Sida 4. Bilden är kuva 6, voitelukohteet, s. 14 i bruksanvisningen 8000461 06/2017.
+[smorjpunkter]
+bild = "bilder/norcar-a7545-smorjpunkter.png"
+alt = "Ritning av minilastaren med de 19 smörjpunkterna numrerade"
+text = "Smörj alla punkter med fettspruta och kalciumbaserat smörjfett. Stäng av med huvudströmbrytaren först. Stötta lyftbommen med servicestödet när du smörjer lyftbommen."
+punkter = [
+  "Stabilisatorcylinderns lager",
+  "Tippcylinderns lager",
+  "Tipplager",
+  "Tippcylinderns lager",
+  "Tippled",
+  "Tippled",
+  "Tipplager",
+  "Tippled",
+  "Lyftcylinderns lager",
+  "Stabilisatorcylinderns lager",
+  "Lyftcylinderns lager",
+  "Lyftbommens tapp",
+  "Midjeledens övre främre lager",
+  "Styrcylinderns främre lager",
+  "Midjeledens nedre lager",
+  "Midjeledens övre bakre lager",
+  "Styrcylinderns bakre lager",
+  "Gångjärn",
+  "Gångjärn",
+]
+notis = "<strong>När:</strong> varje vecka och vid behov, se sida 1. Bilden kommer från Norcars bruksanvisning (bild 6, sida 14)."

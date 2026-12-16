@@ -73,6 +73,13 @@ bredd = "17mm"                   # valfri
 [[rader]]
 text = "<b>Motorolja</b> – kontrollera nivån"
 kryss = ["x", "", "", ""]        # en per kolumn: "x" = åtgärd, "vb" = vid behov, "" = tom
+
+[smorjpunkter]                   # valfri: ger en sida 4 med bild på smörjpunkterna
+bild = "bilder/norcar-a7545-smorjpunkter.png"   # under src/, bäddas in i HTML-filen
+alt = "Ritning av ..."
+text = "Smörj alla punkter ..."
+punkter = ["...", "..."]         # numrerad lista, samma nummer som i bilden
+notis = "<strong>När:</strong> ..."
 ```
 
 Enkla fält måste stå före den första `[[...]]`-tabellen, annars hamnar de i tabellen.
@@ -110,13 +117,14 @@ Dessa regler gäller varje ny maskin och gör att schemana blir jämförbara.
 - Åtgärder som manualen hänvisar till återförsäljare eller serviceverkstad samlas i en egen tabell på sida 2 (rubrik "Utförs av återförsäljare" eller "Utförs av serviceverkstad").
 - Sida 1 ska ha en rad i intervallrutan som hänvisar till sida 2.
 
-**Sidstruktur** (tre A4-sidor)
+**Sidstruktur** (tre A4-sidor, fyra med `[smorjpunkter]`)
 
 | Sida | Innehåll |
 |---|---|
 | 1 | Sidhuvud "SERVICESCHEMA // modell", rubrik (`rubrik`), fält (märke/modell, serienummer, maskinnummer, ansvarig), ruta med tekniska data, tabell "01 Regelbundet underhåll", "02 Säkerhet" med intervallruta |
 | 2 | Sidhuvud "ÅRSSERVICE – CHECKLISTA // modell", rubrik, fält för datum, drifttimmar och utförd av, tabell "01 Egen service", tabell "02 Utförs av återförsäljare/serviceverkstad", ruta för olja eller smörjning, utbytta delar, maskinens skick, signatur och nästa service |
 | 3 | Sidhuvud "SERVICEDAGBOK // modell", rubrik, tabell med fem kolumner (datum/år, drifttimmar, utförd service och utbytta delar, anmärkningar/nästa service, signatur) och övriga anteckningar |
+| 4 | Valfri. Sidhuvud "SMÖRJPUNKTER // modell", rubrik, bild från bruksanvisningen med numrerad lista |
 
 **Kolumner i tabellen på sida 1** följer manualens intervall. Använd manualens egna indelning, till exempel:
 - Handhållna maskiner: före arbete/tankning, efter arbetet, vecka, månad, år, vid behov.
@@ -179,7 +187,7 @@ Adressen står på ett ställe, `adress` i `src/site.toml`. Ändra den där och 
 Sidorna är gjorda för att skrivas ut på A4 med 12 mm marginal (`@page{size:A4;margin:12mm}`). I utskrift har varje `.sheet` fast höjd 269 mm. Om innehållet blir för långt hamnar sidfoten på nästa sida.
 
 Så här kontrollerar du:
-1. Kör `python3 build.py --print`. Den skriver ut varje maskinsida till PDF med chromium och kontrollerar att det blir exakt tre sidor och att sidfoten syns på varje sida. Kräver `chromium` och `poppler-utils`.
+1. Kör `python3 build.py --print`. Den skriver ut varje maskinsida till PDF med chromium och kontrollerar att det blir exakt tre sidor (fyra med `[smorjpunkter]`) och att sidfoten syns på varje sida. Kräver `chromium` och `poppler-utils`.
 2. Utan verktygen: skriv ut sidan till PDF (Ctrl+P, A4, marginal Standard, bakgrundsgrafik på) och kontrollera samma sak.
 3. Om en sida är för full: slå ihop rader, korta åtgärdstexter eller flytta tekniska data. Ändra inte typstorlek eller marginaler.
 

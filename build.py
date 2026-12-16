@@ -18,6 +18,7 @@
 Bara Pythons standardbibliotek används. De byggda filerna committas, så
 GitHub Pages serverar dem som de är. Redigera aldrig de byggda filerna för hand.
 """
+import base64
 import html.parser
 import pathlib
 import re
@@ -103,9 +104,11 @@ def machine(template, adress, m):
         return ('<header class="top"><svg class="logo" viewBox="0 0 192.8 70.8" role="img" aria-label="Optima">'
                 f'<use href="#optima-logo"/></svg><span class="ctx">{sida} <b>//</b> {ctx}</span></header>')
 
+    sidor = 4 if m.get("smorjpunkter") else 3
+
     def end(nr):
         return ('<div class="deco"><svg aria-hidden="true"><use href="#optima-sil" width="100%" height="100%"/></svg></div>'
-                f'<footer class="foot">{FOOT_L}<span class="pg">{nr} / 3</span>'
+                f'<footer class="foot">{FOOT_L}<span class="pg">{nr} / {sidor}</span>'
                 f'<span class="r"><b>Optima</b> {adress}</span></footer></section>')
 
     blank = "__________________"
@@ -154,8 +157,17 @@ def machine(template, adress, m):
           f'<th>Signatur</th></tr></thead><tbody>{jrow * 8}</tbody></table>\n'
           f'<p><strong>Övriga anteckningar:</strong></p><hr /><hr />\n{end(3)}')
 
+    s4 = ""
+    if m.get("smorjpunkter"):
+        sp = m["smorjpunkter"]
+        bild = base64.b64encode((SRC / sp["bild"]).read_bytes()).decode()
+        punkter = "".join(f"<li>{t}</li>" for t in sp["punkter"])
+        s4 = (f'\n<section class="sheet">{top("SMÖRJPUNKTER")}<h1>{rubrik}</h1>\n'
+              f'<p>{sp["text"]}</p>\n<div class="lube"><img src="data:image/png;base64,{bild}" alt="{sp["alt"]}"/>'
+              f'<ol>{punkter}</ol></div>\n<p class="note">{sp["notis"]}</p>\n{end(4)}')
+
     body = ('<div class="toolbar"><a class="back" href="servicescheman.html">&larr; Alla scheman</a>'
-            '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + s1 + "\n" + s2 + "\n" + s3)
+            '<button onclick="window.print()">Skriv ut serviceschema</button></div>\n' + s1 + "\n" + s2 + "\n" + s3 + s4)
     return template.replace("{{title}}", f"{rubrik} – {namn}").replace("{{body}}", body)
 
 
@@ -236,8 +248,10 @@ def print_check(site, pages):
                            capture_output=True, timeout=120)
             info = subprocess.run([tools["pdfinfo"], str(pdf)], capture_output=True, text=True).stdout
             n = int(re.search(r"Pages:\s+(\d+)", info).group(1)) if "Pages:" in info else 0
-            if n != 3:
-                errors.append(f"{name}: utskriften blev {n} sidor, ska vara 3")
+            data = tomllib.loads((SRC / "maskiner" / (name[:-5] + ".toml")).read_text(encoding="utf-8"))
+            want = 4 if data.get("smorjpunkter") else 3
+            if n != want:
+                errors.append(f"{name}: utskriften blev {n} sidor, ska vara {want}")
             for p in range(1, n + 1):
                 text = subprocess.run([tools["pdftotext"], "-f", str(p), "-l", str(p), str(pdf), "-"],
                                       capture_output=True, text=True).stdout
